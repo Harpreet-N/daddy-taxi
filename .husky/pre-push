@@ -1,0 +1,9 @@
+# Dieser Ordner war eine Kopie von Cataleya. Ein Push dorthin würde die Live-Seite überschreiben.
+case "$2" in
+  *vie-glide-booking*)
+    echo "Gestoppt: 'origin' zeigt noch auf das Cataleya-Repo."
+    echo "Neues Repo anlegen, dann: git remote set-url origin <neue-adresse>"
+    exit 1
+    ;;
+esac
+npm run lint && npm test

@@ -1,0 +1,11 @@
+dist
+dist-ssr
+node_modules
+*.local
+.env
+.env.*
+.DS_Store
+.idea
+*.log
+*.tsbuildinfo
+_alt-cataleya

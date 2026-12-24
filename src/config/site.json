@@ -1,0 +1,37 @@
+{
+  "brand": "Daddy Taxi",
+  "phone": "",
+  "whatsappChannelUrl": "",
+  "siteUrl": "",
+  "legal": {
+    "name": "",
+    "address": "",
+    "email": "",
+    "uid": "",
+    "authority": ""
+  },
+  "airportPrice": {
+    "inner": 51,
+    "outer": 56,
+    "deutschWagram": 62
+  },
+  "homePricePerSeat": {
+    "near": 10,
+    "far": 15
+  },
+  "car": {
+    "name": "Toyota RAV4",
+    "seats": 4,
+    "cases": 4
+  },
+  "airportMinNoticeHours": 2,
+  "usualHomeTime": {
+    "from": "",
+    "to": ""
+  },
+  "stopPrice": 10,
+  "returnDiscountPerRide": 2,
+  "airportWaitMinutes": 60,
+  "freeCancelHours": 24,
+  "trainClosureUntil": "2027-10-31"
+}
