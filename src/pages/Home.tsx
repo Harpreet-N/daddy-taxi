@@ -31,13 +31,17 @@ export default function Home() {
             <span className="absolute -bottom-[13rem] left-1/2 top-[-0.75rem] w-4 -translate-x-1/2 bg-ink sm:-bottom-[15rem] lg:-bottom-[18rem]" aria-hidden="true" />
             <Link to={path('airport')} className="sign sign-left lg:mr-20">
               <span className="gap-4 bg-field text-spargel-light">
-                <Plane className="h-9 w-9 shrink-0 -rotate-90 sm:h-11 sm:w-11" aria-hidden="true" />
+                <Plane className="h-9 w-9 shrink-0 -rotate-90 max-[359px]:hidden sm:h-11 sm:w-11" aria-hidden="true" />
                 <span>
                   <span className="block font-sign text-[1.7rem] font-bold leading-none sm:text-4xl">
                     {t('Flughafen Wien', 'Vienna Airport')}
                   </span>
                   <span className="mt-1.5 block font-medium leading-snug sm:text-lg">
                     {t(`Ganzes Auto ab ${airportPrice.inner} €`, `Whole car from €${airportPrice.inner}`)}
+                  </span>
+                  <span className="sign-btn bg-carrot text-ink [--lip:#B03F06]">
+                    {t('Fahrt anfragen', 'Request a ride')}
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </span>
               </span>
@@ -47,10 +51,14 @@ export default function Home() {
                 <span>
                   <span className="block font-sign text-[1.7rem] font-bold leading-none sm:text-4xl">Deutsch-Wagram</span>
                   <span className="mt-1.5 block font-medium leading-snug sm:text-lg">
-                    {t(`Mitfahren ab ${seat.near} € pro Person`, `Share the ride from €${seat.near} each`)}
+                    {t(`Dein Sitz ab ${seat.near} €`, `Your seat from €${seat.near}`)}
+                  </span>
+                  <span className="sign-btn bg-ink text-spargel-light [--lip:#7A2C04]">
+                    {t('Mitfahren', 'Join the ride')}
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </span>
-                <HomeIcon className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" aria-hidden="true" />
+                <HomeIcon className="h-9 w-9 shrink-0 max-[359px]:hidden sm:h-11 sm:w-11" aria-hidden="true" />
               </span>
             </Link>
           </div>

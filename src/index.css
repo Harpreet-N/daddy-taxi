@@ -54,7 +54,15 @@
   display: block;
   transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.sign > span { display: flex; align-items: center; min-height: 7.25rem; padding-block: 1rem; }
+.sign > span { display: flex; align-items: center; min-height: 7.25rem; padding-block: 1.25rem 1.5rem; }
+/* Der Knopf im Schild: zeigt ohne Hover, dass man hier drücken kann. Klickbar ist das ganze Schild. */
+.sign-btn {
+  @apply mt-4 inline-flex min-h-[3rem] items-center gap-2.5 rounded-md px-5 font-sign text-lg font-bold leading-none;
+  box-shadow: 0 4px 0 var(--lip);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.sign-btn svg { transition: transform 0.2s; }
+.sign:active .sign-btn { transform: translateY(4px); box-shadow: 0 0 0 var(--lip); }
 .sign-left { transform-origin: 70% 50%; }
 .sign-left > span {
   clip-path: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%);
@@ -75,6 +83,7 @@
 .lights { opacity: 0; transition: opacity 0.3s; }
 
 @media (hover: hover) {
+  .sign:hover .sign-btn svg { transform: translateX(5px); }
   .sign-left:hover { transform: rotate(1.4deg) translateX(-10px); }
   .sign-right:hover { transform: rotate(-1.4deg) translateX(10px); }
   .hero:has(.sign-left:hover) .car { translate: -330px 0; }
@@ -92,5 +101,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .car, .sign { transition: none; }
+  .car, .sign, .sign-btn, .sign-btn svg { transition: none; }
 }
