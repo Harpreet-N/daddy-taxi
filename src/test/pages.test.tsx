@@ -211,3 +211,33 @@ it('Flughafen: Vorschlag aus der Abflugzeit wird übernommen, Deutsch-Wagram hat
   fireEvent.click(screen.getByRole('button', { name: '06:15 übernehmen' }));
   expect(screen.getByLabelText('Abholzeit')).toHaveValue('06:15');
 });
+
+it.each(['/', '/en'])('Startseite %s zeigt die Heimfahrt vor dem Flughafen', (path) => {
+  const { container } = open(path);
+  const signs = container.querySelectorAll('main .sign');
+  expect(signs[0]).toHaveAttribute('href', path === '/' ? '/heimfahrt' : '/en/ride-home');
+  expect(signs[1]).toHaveAttribute('href', path === '/' ? '/flughafen' : '/en/airport');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Deutsch-Wagram');
+});
+
+it('Heimfahrt ohne Link: schickt Bezirk und Zeitfenster erst nach Eingabe', () => {
+  open('/heimfahrt');
+  fireEvent.click(screen.getByText(/Du weißt schon/));
+  const submit = screen.getByRole('button', { name: /Zeitfenster per WhatsApp/ });
+  fireEvent.click(submit);
+  expect(windowOpen).not.toHaveBeenCalled();
+  type('Einstieg im Bezirk', '22');
+  expect(screen.getByText('10 € pro Person.')).toBeInTheDocument();
+  type('Einstieg im Bezirk', '14');
+  expect(screen.getByText('15 € pro Person.')).toBeInTheDocument();
+  type('Wann könntest du heute einsteigen?', '17 bis 19 Uhr');
+  fireEvent.click(submit);
+  expect(sentText(windowOpen)).toContain('14. Bezirk nach Deutsch-Wagram');
+  expect(sentText(windowOpen)).toContain('17 bis 19 Uhr');
+  expect(screen.getByText('Jetzt noch abschicken')).toBeInTheDocument();
+});
+
+it('Flughafentaxi Deutsch-Wagram nennt den Preis pro Strecke in beiden Sprachen', () => {
+  expect(PAGES.find(p => p.path === '/flughafentaxi-deutsch-wagram')?.description).toContain('62 € pro Strecke');
+  expect(PAGES.find(p => p.path === '/en/airport-taxi-deutsch-wagram')?.description).toContain('€62 one way');
+});

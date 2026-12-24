@@ -12,8 +12,8 @@ export function SendFallback({ text, url, dark = false, children }: { text: stri
       <p role="status">
         <strong className="block font-sign text-xl">{t('Jetzt noch abschicken', 'Now press send')}</strong>
         {t(
-          'Deine Nachricht muss im Chat noch abgeschickt werden. Fix ist die Fahrt, wenn er zurückschreibt.',
-          'You still need to send the message in the chat. Your ride is confirmed once he writes back.',
+          'Deine Nachricht muss im Chat noch abgeschickt werden. Fix ist die Fahrt erst, wenn er zusagt.',
+          'You still need to send the message in the chat. Your ride is confirmed once he accepts.',
         )}
       </p>
       <p className="mt-4 font-semibold">{t('Hat sich nichts geöffnet?', 'Did nothing open?')}</p>

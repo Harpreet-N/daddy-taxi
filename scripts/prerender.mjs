@@ -47,6 +47,7 @@ async function html(page) {
   ].filter(Boolean);
   const body = await render(page.path);
   return template
+    .replace('/site.webmanifest', page.path === '/fahrer' ? '/fahrer.webmanifest' : '/site.webmanifest')
     .replace('<html lang="de">', `<html lang="${page.language}">`)
     .replace(/<title>.*?<\/title>/, () => `<title>${esc(page.title)}</title>`)
     .replace('<!--seo-->', () => tags.join('\n    '))

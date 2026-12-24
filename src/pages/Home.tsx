@@ -2,7 +2,7 @@ import { ArrowRight, Home as HomeIcon, Plane } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AirportSteps } from '../components/AirportSteps';
 import { FaqList } from '../components/FaqList';
-import { FollowChannel } from '../components/FollowChannel';
+import { DepartureBoard } from '../components/DepartureBoard';
 import { Landscape } from '../components/Landscape';
 import { RouteLine } from '../components/RouteLine';
 import { site } from '../config/site';
@@ -17,21 +17,40 @@ export default function Home() {
       <section className="hero overflow-hidden bg-spargel">
         <div className="wrap grid gap-10 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-16">
           <div className="lg:pb-10 lg:pt-6">
-            <h1>{t('Mein Papa fährt dich.', 'My dad will drive you.')}</h1>
+            <h1 className="text-[clamp(2rem,10vw,2.6rem)] sm:text-[clamp(3rem,5.4vw,4.5rem)]">
+              {t('Von Wien heim nach ', 'From Vienna home to ')}
+              <span className="whitespace-nowrap">Deutsch-Wagram</span>.
+            </h1>
             <p className="mt-5 max-w-[34rem] text-xl leading-normal">
               {t(
-                'Zum Flughafen, wann du ihn brauchst. Oder mit ihm heim Richtung Deutsch-Wagram, wenn seine Schicht in Wien vorbei ist.',
-                'To the airport whenever you need him. Or home with him towards Deutsch-Wagram, once his shift in Vienna is over.',
+                'Mein Papa fährt Taxi in Wien. Nach der Schicht fährt er sowieso heim. Steig unterwegs zu und zahl nur für deinen Platz.',
+                'My dad drives a taxi in Vienna. When his shift ends, he’s heading home anyway. Join him along the way and just pay for your seat.',
               )}
             </p>
+            <DepartureBoard />
           </div>
 
           <div className="relative">
             {/* Mast */}
             <span className="absolute -bottom-[13rem] left-1/2 top-[-0.75rem] w-4 -translate-x-1/2 bg-ink sm:-bottom-[15rem] lg:-bottom-[18rem]" aria-hidden="true" />
-            <Link to={path('airport')} className="sign sign-left lg:mr-20">
+            <Link to={path('ride')} className="sign sign-right lg:ml-10 xl:ml-20">
+              <span className="justify-between gap-4 bg-carrot text-ink">
+                <span>
+                  <span className="block font-sign text-[1.7rem] font-bold leading-none sm:text-4xl">Deutsch-Wagram</span>
+                  <span className="mt-1.5 block font-medium leading-snug sm:text-lg">
+                    {t(`Pro Person ab ${seat.near} €`, `Per seat from €${seat.near}`)}
+                  </span>
+                  <span className="sign-btn bg-ink text-spargel-light [--lip:#7A2C04]">
+                    {t('So fährst du mit', 'How to join')}
+                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </span>
+                <HomeIcon className="h-9 w-9 shrink-0 max-[374px]:hidden sm:h-11 sm:w-11" aria-hidden="true" />
+              </span>
+            </Link>
+            <Link to={path('airport')} className="sign sign-left mt-4 lg:mr-10 xl:mr-20">
               <span className="gap-4 bg-field text-spargel-light">
-                <Plane className="h-9 w-9 shrink-0 -rotate-90 max-[359px]:hidden sm:h-11 sm:w-11" aria-hidden="true" />
+                <Plane className="h-9 w-9 shrink-0 -rotate-90 max-[374px]:hidden sm:h-11 sm:w-11" aria-hidden="true" />
                 <span>
                   <span className="block font-sign text-[1.7rem] font-bold leading-none sm:text-4xl">
                     {t('Flughafen Wien', 'Vienna Airport')}
@@ -44,21 +63,6 @@ export default function Home() {
                     <ArrowRight className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </span>
-              </span>
-            </Link>
-            <Link to={path('ride')} className="sign sign-right mt-4 lg:ml-20">
-              <span className="justify-between gap-4 bg-carrot text-ink">
-                <span>
-                  <span className="block font-sign text-[1.7rem] font-bold leading-none sm:text-4xl">Deutsch-Wagram</span>
-                  <span className="mt-1.5 block font-medium leading-snug sm:text-lg">
-                    {t(`Dein Sitz ab ${seat.near} €`, `Your seat from €${seat.near}`)}
-                  </span>
-                  <span className="sign-btn bg-ink text-spargel-light [--lip:#7A2C04]">
-                    {t('Mitfahren', 'Join the ride')}
-                    <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                </span>
-                <HomeIcon className="h-9 w-9 shrink-0 max-[359px]:hidden sm:h-11 sm:w-11" aria-hidden="true" />
               </span>
             </Link>
           </div>
@@ -117,15 +121,14 @@ export default function Home() {
           </ol>
 
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <FollowChannel />
-            <Link to={path('ride')} className="btn border-2 border-spargel text-spargel-light hover:bg-spargel hover:text-ink">
-              {t('Mehr zur Heimfahrt', 'More about the ride home')}
+            <Link to={path('ride')} className="btn btn-main">
+              {t('Preise ansehen und mitfahren', 'See fares and request a ride')}
             </Link>
           </div>
         </div>
       </section>
 
-            <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
           <div>
             <h2>{t('Zum Flughafen: ein Preis, fix ausgemacht', 'To the airport: one price, agreed upfront')}</h2>
@@ -155,6 +158,9 @@ export default function Home() {
             </dl>
             <Link to={path('districts')} className="mt-3 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
               {t('Preis und Fahrzeit für deinen Bezirk', 'Price and travel time for your district')}
+            </Link>
+            <Link to={path('deutschWagram')} className="flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+              {t('Flughafentaxi ab Deutsch-Wagram', 'Airport taxi from Deutsch-Wagram')}
             </Link>
             <p className="mt-3 text-moss">
               {t(

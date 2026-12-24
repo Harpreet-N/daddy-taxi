@@ -19,7 +19,7 @@ export interface PageMeta {
 
 const brand = site.brand;
 const { inner, deutschWagram } = site.airportPrice;
-const { near } = site.homePricePerSeat;
+const { near, far } = site.homePricePerSeat;
 
 /** Fragen zu einem Bezirk. Stehen sichtbar auf der Seite und wortgleich im Schema. */
 export function districtFaq(nr: number, language: Language): FaqItem[] {
@@ -95,31 +95,31 @@ const businessSchema = {
     ...(site.phone && { telephone: site.phone }),
     ...(site.legal.address && { address: site.legal.address }),
     paymentAccepted: 'Cash, Credit Card',
-    priceRange: `€${near}–€${site.airportPrice.outer}`,
+    priceRange: `€${near}–€${Math.max(...Object.values(site.airportPrice))}`,
   },
 };
 
 /** Titel höchstens 60 Zeichen, sonst kürzt Google. Jede Seite hat ihr eigenes Suchwort. */
 const TEXT: Record<RouteKey, Record<Language, [title: string, description: string]>> = {
   home: {
-    de: [`Taxi Deutsch-Wagram, Wien und Flughafen | ${brand}`, `Ein Fahrer aus Deutsch-Wagram, ein Auto: Flughafenfahrten ab ${inner} € und Plätze auf der Heimfahrt von Wien nach Deutsch-Wagram ab ${near} €.`],
-    en: [`Taxi for Deutsch-Wagram, Vienna and the airport | ${brand}`, `One driver from Deutsch-Wagram, one car: airport rides from €${inner} and shared seats home from Vienna to Deutsch-Wagram from €${near}.`],
+    de: [`Taxi Wien – Deutsch-Wagram & Flughafen | ${brand}`, `Von Wien nach Deutsch-Wagram ab ${near} € pro Person mitfahren. Heimfahrten per WhatsApp anfragen oder ein Flughafentaxi zum Fixpreis ab ${inner} € buchen.`],
+    en: [`Vienna to Deutsch-Wagram & airport taxi | ${brand}`, `Share a ride home from Vienna to Deutsch-Wagram from €${near} per seat. Ask on WhatsApp or request a private Vienna Airport taxi from €${inner}.`],
   },
   airport: {
     de: [`Flughafentaxi Wien buchen, hin und zurück | ${brand}`, `Taxi zum oder vom Flughafen Wien anfragen, auf Wunsch mit Rückfahrt und Zwischenstopp. Fixpreis sofort sehen, bar oder mit Karte zahlen.`],
     en: [`Book a Vienna airport taxi, one way or return | ${brand}`, `Request a taxi to or from Vienna Airport, with return trip and stops if you like. See the fixed price at once, pay by cash or card.`],
   },
   ride: {
-    de: [`Mitfahren von Wien nach Deutsch-Wagram ab ${near} € | ${brand}`, `S-Bahn unterbrochen? Nach der Schicht fährt er mit dem Auto heim nach Deutsch-Wagram. Steig am Weg ein und zahl nur deinen eigenen Sitz.`],
-    en: [`Share a ride from Vienna to Deutsch-Wagram | ${brand}`, `S-Bahn interrupted? After his shift he drives home to Deutsch-Wagram. Get in along the way from €${near} and pay for your own seat only.`],
+    de: [`Mitfahren von Wien nach Deutsch-Wagram ab ${near} € | ${brand}`, `Mit dem Taxi von Wien nach Deutsch-Wagram. Pro Person ${near} € ab dem 21. oder 22. Bezirk, sonst ${far} €. Abfahrt und Treffpunkt per WhatsApp vereinbaren.`],
+    en: [`Share a ride from Vienna to Deutsch-Wagram | ${brand}`, `Share a taxi to Deutsch-Wagram for €${near} per seat from Vienna districts 21 and 22 or €${far} from other districts. Arrange pickup on WhatsApp.`],
   },
   faq: {
     de: [`Fragen zu Flughafentaxi und Heimfahrt | ${brand}`, `Preise, Bezahlung, Rückfahrt, Verspätung, Gepäck und Kindersitz: kurze Antworten zu Flughafentaxi Wien und Heimfahrt nach Deutsch-Wagram.`],
     en: [`Airport taxi and ride home: your questions | ${brand}`, `Prices, payment, return trips, delays, luggage and child seats: short answers about the Vienna airport taxi and the ride to Deutsch-Wagram.`],
   },
   deutschWagram: {
-    de: [`Flughafentaxi Deutsch-Wagram: ${deutschWagram} € Fixpreis | ${brand}`, `Von Deutsch-Wagram zum Flughafen Wien und zurück für ${deutschWagram} €, mit einem Fahrer aus dem Ort. Abholung vor der Tür, Platz für 4 Personen.`],
-    en: [`Airport taxi Deutsch-Wagram: €${deutschWagram} fixed price`, `From Deutsch-Wagram to Vienna Airport and back for €${deutschWagram}, with a driver from the town. Pickup at your door, room for 4 people.`],
+    de: [`Flughafentaxi Deutsch-Wagram: ${deutschWagram} € Fixpreis | ${brand}`, `Flughafentaxi von 2232 Deutsch-Wagram zum Flughafen Wien oder retour für ${deutschWagram} € pro Strecke. Dein Fahrer aus dem Ort holt dich vor der Tür ab.`],
+    en: [`Airport taxi Deutsch-Wagram: €${deutschWagram} fixed price`, `Taxi between 2232 Deutsch-Wagram and Vienna Airport for €${deutschWagram} one way. A local driver picks you up at your door. Room for ${site.car.seats} passengers.`],
   },
   districts: {
     de: [`Taxi Flughafen Wien: Preise nach Bezirk | ${brand}`, `Was kostet das Taxi zum Flughafen Wien? Fixpreis und Fahrzeit für jeden der 23 Bezirke und Deutsch-Wagram, ab ${inner} € fürs ganze Auto.`],

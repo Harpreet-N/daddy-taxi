@@ -93,7 +93,7 @@ export function announcement(ride: Ride, link: string, now = new Date()): string
     `Ich fahr heim nach Deutsch-Wagram, ${day} um ${formatTime(ride.departsAt)}.`,
     '',
     `Start: ${ride.district}. Bezirk, ${districtName(ride.district)}`,
-    `Frei: ${ride.seats === 1 ? '1 Platz' : `${ride.seats} Plätze`}`,
+    `Bei Ankündigung frei: ${ride.seats === 1 ? '1 Platz' : `${ride.seats} Plätze`}`,
     `Preis pro Person: ${far} €, ab dem 21. und 22. Bezirk ${near} €`,
     '',
     `Platz anfragen: ${link}`,

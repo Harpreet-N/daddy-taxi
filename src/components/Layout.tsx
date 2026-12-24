@@ -10,8 +10,8 @@ function Header() {
   const { pathname, search } = useLocation();
   const other = otherLanguagePath(pathname);
   const links = [
-    { to: path('airport'), label: t('Flughafen', 'Airport') },
     { to: path('ride'), label: t('Heimfahrt', 'Ride home') },
+    { to: path('airport'), label: t('Flughafen', 'Airport') },
     // Auf schmalen Handys ist oben kein Platz für drei Punkte, dort steht er in der Fußzeile.
     { to: path('faq'), label: t('Fragen', 'Questions'), className: 'max-sm:hidden' },
   ];
