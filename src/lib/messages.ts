@@ -62,24 +62,29 @@ export function airportMessage(b: Booking, english: boolean): string {
   ].join('\n');
 }
 
-export interface SeatRequest {
+export interface RideRequest {
   pickupDistrict: number;
   pickup: string;
+  destination: string;
   people: number;
   name: string;
   english: boolean;
 }
 
-export function seatMessage(ride: Ride, r: SeatRequest): string {
-  const price = homePrice(r.pickupDistrict);
+/** Mit angesagter Fahrt oder, im Feierabend-Angebot, mit selbst gewähltem Tag und Uhrzeit. */
+export function rideMessage(trip: Ride | { date: string; time: string }, r: RideRequest): string {
+  const when =
+    'departsAt' in trip
+      ? `Abfahrt ${formatTime(trip.departsAt)} ab ${trip.district}. Bezirk`
+      : `${trip.date.split('-').reverse().join('.')}, ${trip.time} Uhr (Feierabend-Angebot)`;
   return [
-    `HEIMFAHRT: ${r.people === 1 ? '1 Platz' : `${r.people} Plätze`} bitte`,
+    'HEIMFAHRT nach Deutsch-Wagram',
     '',
-    `Abfahrt: ${formatTime(ride.departsAt)} ab ${ride.district}. Bezirk`,
+    `Wann: ${when}`,
     `Einstieg: ${r.pickup.trim()}, ${postcode(r.pickupDistrict)} Wien`,
-    'Ziel: Deutsch-Wagram',
-    `Preis: ${price} € pro Person${r.people > 1 ? `, zusammen ${price * r.people} €` : ''}`,
-    'Andere dürfen mitfahren, ein kleiner Umweg ist ok.',
+    `Ziel: ${r.destination.trim() ? `${r.destination.trim()}, 2232 ` : ''}Deutsch-Wagram`,
+    `Personen: ${r.people}`,
+    `Preis: ${homePrice(r.pickupDistrict)} € fürs ganze Auto`,
     '',
     `Name: ${r.name.trim()}`,
     ...(r.english ? ['Bitte auf Englisch antworten'] : []),
@@ -88,14 +93,14 @@ export function seatMessage(ride: Ride, r: SeatRequest): string {
 
 export function announcement(ride: Ride, link: string, now = new Date()): string {
   const day = isToday(ride.departsAt, now) ? 'heute' : 'morgen';
-  const { near, far } = site.homePricePerSeat;
+  const { near, far } = site.eveningOffer;
   return [
     `Ich fahr heim nach Deutsch-Wagram, ${day} um ${formatTime(ride.departsAt)}.`,
     '',
     `Start: ${ride.district}. Bezirk, ${districtName(ride.district)}`,
-    `Bei Ankündigung frei: ${ride.seats === 1 ? '1 Platz' : `${ride.seats} Plätze`}`,
-    `Preis pro Person: ${far} €, ab dem 21. und 22. Bezirk ${near} €`,
+    `Preis fürs ganze Auto: ${far} €, ab dem 20., 21. und 22. Bezirk ${near} €`,
+    `Platz für bis zu ${ride.seats} Personen`,
     '',
-    `Platz anfragen: ${link}`,
+    `Fahrt anfragen: ${link}`,
   ].join('\n');
 }

@@ -8,7 +8,7 @@ import { DISTRICT_INFO, airportKilometres, districtPlaces } from '../lib/distric
 import { DISTRICT_GUIDE } from '../lib/districtGuide';
 import { districtName } from '../lib/districts';
 import { useLanguage } from '../lib/language';
-import { airportMinutes, airportPrice, homePrice } from '../lib/prices';
+import { airportHours, airportMinutes, airportPrice, homePrice, offerHours } from '../lib/prices';
 import { districtFromSlug } from '../lib/routes';
 import { districtFaq } from '../lib/seo';
 import NotFound from './NotFound';
@@ -47,8 +47,8 @@ export default function District() {
           </h1>
           <p className="mt-4 max-w-[40rem] text-xl leading-normal">
             {t(
-              `Vom ${nr}. Bezirk zum Flughafen Wien und zurück, immer mit demselben Fahrer.`,
-              `From Vienna’s district ${nr} to the airport and back, always with the same driver.`,
+              `Vom ${nr}. Bezirk zum Flughafen Wien und zurück, von ${airportHours.de} und immer mit demselben Fahrer.`,
+              `From Vienna’s district ${nr} to the airport and back, from ${airportHours.en} and always with the same driver.`,
             )}
           </p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -119,13 +119,13 @@ export default function District() {
           <h2>{t(`Von ${name} heim nach Deutsch-Wagram`, `From ${name} home to Deutsch-Wagram`)}</h2>
           <p className="mb-8 mt-3 max-w-[40rem] text-lg text-spargel">
             {t(
-              `Endet seine Schicht in deiner Nähe, kannst du mitfahren. Ein Platz ab ${name} kostet ${homePrice(nr)} €.`,
-              `If his shift ends near you, you can ride along. A seat from ${name} costs €${homePrice(nr)}.`,
+              `Feierabend-Angebot von ${offerHours.de}: ${homePrice(nr)} € ab ${name}, fürs ganze Auto.`,
+              `After-work offer from ${offerHours.en}: €${homePrice(nr)} from ${name}, for the whole car.`,
             )}
           </p>
           <RouteLine district={nr} dark />
           <Link to={path('ride')} className="btn mt-8 border-2 border-spargel hover:bg-spargel hover:text-ink">
-            {t('So funktioniert die Heimfahrt', 'How the ride home works')}
+            {t('Feierabend-Fahrt anfragen', 'Request an after-work ride')}
           </Link>
         </section>
 

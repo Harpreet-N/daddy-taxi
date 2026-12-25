@@ -12,7 +12,7 @@ export function FollowChannel({ className = 'btn-main' }: { className?: string }
   return (
     <a
       className={`btn ${className}`}
-      href={channel || whatsappUrl('Hallo! Fährst du heute heim nach Deutsch-Wagram? Ich würde gern mitfahren.')}
+      href={channel || whatsappUrl('Hallo! Ich möchte nach Deutsch-Wagram. Wann fährst du heute heim?')}
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -40,7 +40,7 @@ export const DISTRICT_GUIDE: Partial<Record<number, Record<Language, Guide>>> = 
         ['Gaudenzdorf', 'Zwischen Gürtel und Wienfluss. Am Gürtel selbst kann er schlecht stehen bleiben, in den Gassen dahinter schon.'],
         ['Hetzendorf und Altmannsdorf', 'Rund um das Schloss Hetzendorf und Am Schöpfwerk ist es ruhiger. Er kommt direkt vor die Tür.'],
       ],
-      transit: 'Mit dem Zug geht es ab Meidling meist über den Hauptbahnhof zum Flughafen. Allein mit Handgepäck ist das günstiger. Mit Koffern, zu dritt oder ganz früh am Morgen ist das Auto angenehmer.',
+      transit: 'Mit dem Zug geht es ab Meidling meist über den Hauptbahnhof zum Flughafen. Allein mit Handgepäck ist das günstiger. Mit Koffern oder zu dritt ist das Auto angenehmer.',
     },
     en: {
       areas: [
@@ -49,7 +49,7 @@ export const DISTRICT_GUIDE: Partial<Record<number, Record<Language, Guide>>> = 
         ['Gaudenzdorf', 'Between the Gürtel and the Wien river. He can hardly stop on the Gürtel itself, but the streets behind it are fine.'],
         ['Hetzendorf and Altmannsdorf', 'It is quieter around Schloss Hetzendorf and Am Schöpfwerk. He comes right to your door.'],
       ],
-      transit: 'By train you usually go from Meidling via Hauptbahnhof to the airport. Alone with hand luggage, that is cheaper. With suitcases, as three or very early in the morning, the car is more comfortable.',
+      transit: 'By train you usually go from Meidling via Hauptbahnhof to the airport. Alone with hand luggage, that is cheaper. With suitcases or as three, the car is more comfortable.',
     },
   },
   15: {

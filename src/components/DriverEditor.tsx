@@ -1,6 +1,7 @@
 import { LocateFixed, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Choice, DistrictField, TextField } from './Fields';
+import { site } from '../config/site';
 import { useCopy } from '../lib/clipboard';
 import { isDistrict, nearestDistrict } from '../lib/districts';
 import { announcement, shareUrl } from '../lib/messages';
@@ -20,7 +21,6 @@ export default function DriverEditor({ publishLive, busy = false }: {
   const [locationNote, setLocationNote] = useState('');
   const [wait, setWait] = useState<number | null>(20);
   const [clock, setClock] = useState('');
-  const [seats, setSeats] = useState(3);
   const [restored, setRestored] = useState(false);
   const { copied, copy } = useCopy();
   // Hält die Vorschau aktuell. Beim Teilen wird trotzdem frisch gerechnet.
@@ -36,7 +36,6 @@ export default function DriverEditor({ publishLive, busy = false }: {
       const ride: Ride = { district: Number(last.district), departsAt: new Date(Number(last.departsAt)), seats: Number(last.seats) };
       if (rideStatus(ride) === 'upcoming') {
         setDistrict(ride.district);
-        setSeats(ride.seats);
         setWait(null);
         setClock(formatTime(ride.departsAt));
         setRestored(true);
@@ -50,7 +49,6 @@ export default function DriverEditor({ publishLive, busy = false }: {
     setDistrict(0);
     setWait(20);
     setClock('');
-    setSeats(3);
     setRestored(false);
   }
 
@@ -80,7 +78,7 @@ export default function DriverEditor({ publishLive, busy = false }: {
   function build(at: Date): { ride: Ride; text: string } {
     // Auf ganze Minuten, damit Text und Link dieselbe Uhrzeit nennen.
     const departsAt = wait === null ? nextTime(clock, at)! : new Date(Math.ceil((at.getTime() + wait * MINUTE) / MINUTE) * MINUTE);
-    const ride: Ride = { district, departsAt, seats };
+    const ride: Ride = { district, departsAt, seats: site.car.seats };
     return { ride, text: announcement(ride, `${window.location.origin}/heimfahrt?${rideToQuery(ride)}`, at) };
   }
 
@@ -105,7 +103,7 @@ export default function DriverEditor({ publishLive, busy = false }: {
       {restored && (
         <div role="status" className="mt-6 rounded-lg bg-spargel p-5">
           <p>
-            <strong>Deine Heimfahrt ist gespeichert.</strong> Hat sich etwas geändert, zum Beispiel die freien Plätze? Unten anpassen und nochmal teilen.
+            <strong>Deine Heimfahrt ist gespeichert.</strong> Hat sich etwas geändert, zum Beispiel die Uhrzeit? Unten anpassen und nochmal teilen.
           </p>
           <button type="button" onClick={startOver} className="mt-2 min-h-[44px] font-semibold underline underline-offset-4">
             Neue Fahrt eintragen
@@ -155,18 +153,10 @@ export default function DriverEditor({ publishLive, busy = false }: {
           />
         </div>
 
-        <Choice
-          label="Freie Plätze"
-          columns="grid-cols-4"
-          value={seats}
-          onChange={setSeats}
-          options={[1, 2, 3, 4].map((n) => ({ value: n, label: String(n) }))}
-        />
-
         <div className="grid gap-3">
           {publishLive ? (
             <>
-              {ready && now && <p>Abfahrt um <strong>{formatTime(build(now).ride.departsAt)} Uhr</strong> · {seats === 1 ? '1 Platz' : `${seats} Plätze`}</p>}
+              {ready && now && <p>Abfahrt um <strong>{formatTime(build(now).ride.departsAt)} Uhr</strong></p>}
               <button type="button" className="btn btn-main min-h-[4.5rem] w-full text-xl disabled:opacity-50"
                 disabled={!ready || busy || locating} onClick={() => publishLive(build(new Date()).ride)}>
                 {busy ? 'Wird veröffentlicht …' : 'Ankündigen & WhatsApp öffnen'}
@@ -212,7 +202,7 @@ export function Replies() {
   const replies = [
     ['Ja, passt', 'Passt, du bist dabei. Treffpunkt, Ziel und Preis gelten wie in deiner Nachricht. Ich schick dir gleich meinen Live-Standort.'],
     ['Anderer Treffpunkt', 'Dein Treffpunkt liegt leider nicht am Weg. Kannst du zu einer U-Bahn-Station in der Nähe kommen? Schreib mir, zu welcher.'],
-    ['Auto ist voll', 'Das Auto ist leider schon voll. Nächstes Mal gern!'],
+    ['Schon vergeben', 'Die Heimfahrt ist leider schon vergeben. Nächstes Mal gern!'],
     ['Fahrt abgesagt', 'Ich hab noch eine Fahrt bekommen, die Heimfahrt von vorhin fällt leider aus. Ich melde mich, wenn es wieder losgeht.'],
   ];
 

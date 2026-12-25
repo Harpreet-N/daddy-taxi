@@ -23,10 +23,11 @@ it('links to the announced ride and stops requests when the car fills up', async
   const request = vi.fn().mockResolvedValue(response(2));
   vi.stubGlobal('fetch', request);
   open('/');
-  const link = await screen.findByRole('link', { name: 'Platz anfragen' });
+  const link = await screen.findByRole('link', { name: 'Fahrt anfragen' });
   expect(link).toHaveAttribute('href', '/heimfahrt?fahrt=first');
   fireEvent.click(link);
-  fireEvent.click(await screen.findByRole('radio', { name: '2' }));
+  await screen.findByRole('heading', { name: 'Fahrt anfragen' });
+  fireEvent.click(screen.getByRole('radio', { name: '2' }));
   const refresh = async (seats: number) => {
     request.mockResolvedValue(response(seats));
     await act(async () => { document.dispatchEvent(new Event('visibilitychange')); });
@@ -34,13 +35,13 @@ it('links to the announced ride and stops requests when the car fills up', async
   await refresh(1);
   expect(screen.getByRole('button', { name: 'Per WhatsApp anfragen' })).toBeDisabled();
   await refresh(0);
-  expect(screen.getByText('Diese Fahrt ist ausgebucht.')).toBeInTheDocument();
-  expect(screen.queryByLabelText('Treffpunkt')).not.toBeInTheDocument();
+  expect(screen.getByText('Diese Fahrt ist schon vergeben.')).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Fahrt anfragen' })).not.toBeInTheDocument();
 });
 
 it('never silently switches an old WhatsApp link to a replacement departure', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(3)));
   open('/en/ride-home?fahrt=old');
   expect(await screen.findByText('This ride is no longer available.')).toBeInTheDocument();
-  expect(screen.queryByLabelText('Meeting point')).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Request this ride' })).not.toBeInTheDocument();
 });

@@ -11,13 +11,19 @@
     "authority": ""
   },
   "airportPrice": {
-    "inner": 51,
-    "outer": 56,
+    "inner": 42,
+    "outer": 45,
     "deutschWagram": 62
   },
-  "homePricePerSeat": {
-    "near": 10,
-    "far": 15
+  "airportHours": {
+    "from": 6,
+    "to": 18
+  },
+  "eveningOffer": {
+    "near": 25,
+    "far": 40,
+    "from": 17,
+    "to": 19
   },
   "car": {
     "name": "Toyota RAV4",
@@ -25,10 +31,6 @@
     "cases": 4
   },
   "airportMinNoticeHours": 2,
-  "usualHomeTime": {
-    "from": "",
-    "to": ""
-  },
   "stopPrice": 10,
   "returnDiscountPerRide": 2,
   "airportWaitMinutes": 60,

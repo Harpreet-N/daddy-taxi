@@ -11,6 +11,7 @@ import { site } from '../config/site';
 import { emptyBooking, legsOf, stopsAllowed, totalOf, validateBooking, type Booking, type Errors } from '../lib/booking';
 import { districtName, isAirportPlace } from '../lib/districts';
 import { focusFirstError } from '../lib/forms';
+import { airportHours } from '../lib/prices';
 import { useLanguage } from '../lib/language';
 import { airportMessage, mailUrl, smsUrl, telUrl, whatsappUrl } from '../lib/messages';
 import { viennaDay } from '../lib/ride';
@@ -109,8 +110,8 @@ export default function Airport() {
           <h1>{t('Zum Flughafen und zurück', 'To the airport and back')}</h1>
           <p className="mt-4 max-w-[38rem] text-xl leading-normal">
             {t(
-              'Ab Wien oder Deutsch-Wagram, zum Fixpreis und immer mit demselben Fahrer.',
-              'From Vienna or Deutsch-Wagram, at a fixed price and always with the same driver.',
+              `Von ${airportHours.de}, ab Wien oder Deutsch-Wagram. Zum Fixpreis und immer mit demselben Fahrer.`,
+              `From ${airportHours.en}, from Vienna or Deutsch-Wagram. At a fixed price and always with the same driver.`,
             )}
           </p>
         </div>
@@ -179,6 +180,7 @@ export default function Airport() {
                 type="time"
                 value={form.time}
                 onChange={(e) => set({ time: e.target.value }, 'backDate')}
+                hint={t(`Von ${airportHours.de}`, `From ${airportHours.en}`)}
                 error={errors.time}
               />
             </div>
@@ -264,6 +266,7 @@ export default function Airport() {
                     type="time"
                     value={form.backTime}
                     onChange={(e) => set({ backTime: e.target.value }, 'backDate')}
+                    hint={t(`Von ${airportHours.de}`, `From ${airportHours.en}`)}
                     error={errors.backTime}
                   />
                 </div>

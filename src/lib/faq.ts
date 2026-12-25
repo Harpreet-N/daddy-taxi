@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { airportHours, offerHours } from './prices';
 import type { Language, RouteKey } from './routes';
 
 export interface FaqItem {
@@ -12,7 +13,7 @@ export interface FaqGroup {
   items: FaqItem[];
 }
 
-const { airportPrice: fare, homePricePerSeat: seat, car, stopPrice, returnDiscountPerRide: off, airportWaitMinutes: wait } = site;
+const { airportPrice: fare, eveningOffer: offer, car, stopPrice, returnDiscountPerRide: off, airportWaitMinutes: wait } = site;
 const { airportMinNoticeHours: notice, freeCancelHours: cancel } = site;
 
 /** Alle Fragen, einmal pro Sprache. Preise und Fristen kommen aus site.json. */
@@ -60,8 +61,8 @@ export const FAQ: Record<Language, FaqGroup[]> = {
           a: `Ja, bis zu drei Zwischenstopps in Wien, je ${stopPrice} €. Trag die Adressen gleich in der Anfrage ein.`,
         },
         {
-          q: 'Fährt er auch in der Nacht?',
-          a: 'Frag einfach an. Es ist ein Mensch mit einem Auto, er sagt dir ehrlich, ob es sich ausgeht.',
+          q: 'Wann fährt er zum Flughafen?',
+          a: `Von ${airportHours.de}. Entscheidend ist, wann er dich abholt oder wann du landest. In der Nacht fährt er nicht.`,
         },
       ],
     },
@@ -95,17 +96,21 @@ export const FAQ: Record<Language, FaqGroup[]> = {
       title: 'Heimfahrt nach Deutsch-Wagram',
       items: [
         {
-          q: 'Warum ist die Heimfahrt so günstig?',
-          a: `Weil er nach der Schicht ohnehin heimfährt und Plätze frei hat. Du zahlst nur deinen Sitz: ${seat.near} € ab dem 21. oder 22. Bezirk, sonst ${seat.far} €.`,
-          link: { to: 'ride', label: 'So funktioniert die Heimfahrt' },
+          q: 'Was ist das Feierabend-Angebot?',
+          a: `Von ${offerHours.de} fährst du von Wien nach Deutsch-Wagram zum Sonderpreis: ${offer.near} € ab dem 20., 21. und 22. Bezirk, ${offer.far} € ab allen anderen. Das gilt fürs ganze Auto, nicht pro Person.`,
+          link: { to: 'ride', label: 'Feierabend-Fahrt anfragen' },
         },
         {
-          q: 'Kann ich die Heimfahrt im Voraus buchen?',
-          a: 'Nein. Er sagt sie erst an, wenn seine Schicht zu Ende geht. Für einen fixen Termin zum Flughafen nimm die Flughafenfahrt.',
+          q: 'Warum ist das günstiger?',
+          a: 'Weil er in Deutsch-Wagram wohnt und nach der Schicht ohnehin heimfährt. Mit dir im Auto fährt er nicht leer.',
+        },
+        {
+          q: 'Kann ich auch zu einer anderen Zeit nach Deutsch-Wagram fahren?',
+          a: 'Frag ihn kurz per WhatsApp. Wenn er gerade heimfährt, nimmt er dich gern mit.',
         },
         {
           q: 'Fährt er auch andere Strecken?',
-          a: 'Nein. Er fährt zwischen dem Flughafen und Wien oder Deutsch-Wagram, und abends von Wien heim nach Deutsch-Wagram.',
+          a: 'Nein. Er fährt zwischen dem Flughafen und Wien oder Deutsch-Wagram, und am Abend von Wien nach Deutsch-Wagram.',
         },
       ],
     },
@@ -153,8 +158,8 @@ export const FAQ: Record<Language, FaqGroup[]> = {
           a: `Yes, up to three stops within Vienna at €${stopPrice} each. Add the addresses to your request.`,
         },
         {
-          q: 'Does he drive at night?',
-          a: 'Just ask. He is one person with one car, and he will tell you honestly whether it works.',
+          q: 'When does he drive to the airport?',
+          a: `From ${airportHours.en}. What counts is when he picks you up or when you land. He does not drive at night.`,
         },
       ],
     },
@@ -188,13 +193,17 @@ export const FAQ: Record<Language, FaqGroup[]> = {
       title: 'Ride home to Deutsch-Wagram',
       items: [
         {
-          q: 'Why is the ride home so cheap?',
-          a: `Because he is driving home after his shift anyway and has empty seats. You only pay for yours: €${seat.near} from district 21 or 22, otherwise €${seat.far}.`,
-          link: { to: 'ride', label: 'How the ride home works' },
+          q: 'What is the after-work offer?',
+          a: `From ${offerHours.en} you travel from Vienna to Deutsch-Wagram at a special price: €${offer.near} from districts 20, 21 and 22, €${offer.far} from all others. That covers the whole car, not each person.`,
+          link: { to: 'ride', label: 'Request an after-work ride' },
         },
         {
-          q: 'Can I book the ride home in advance?',
-          a: 'No. He only announces it when his shift is ending. If you need a fixed time for the airport, book an airport ride.',
+          q: 'Why is it cheaper?',
+          a: 'Because he lives in Deutsch-Wagram and drives home after his shift anyway. With you on board, he is not driving empty.',
+        },
+        {
+          q: 'Can I go to Deutsch-Wagram at another time?',
+          a: 'Send him a quick WhatsApp. If he is heading home, he will gladly take you along.',
         },
         {
           q: 'Does he drive anywhere else?',

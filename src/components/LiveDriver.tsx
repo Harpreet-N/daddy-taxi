@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { useEffect, useState, type FormEvent } from 'react';
+import { site } from '../config/site';
 import { useCopy } from '../lib/clipboard';
 import { districtName } from '../lib/districts';
 import { key, parseDeparture, project, type Departure } from '../lib/live';
@@ -139,15 +140,12 @@ function Dashboard() {
       <p className="mt-4 text-xl">{isToday(ride.departsAt) ? 'Heute' : 'Morgen'} um {formatTime(ride.departsAt)} Uhr · {districtName(ride.district)}</p>
       <p>Nur im Stehen bedienen.</p>
       <fieldset disabled={busy} className="mt-6 grid gap-4 disabled:opacity-60">
-        <div className="flex items-center justify-between gap-2 rounded-lg bg-spargel p-4">
-          <button className="btn btn-dark text-2xl" aria-label="Ein Platz weniger" disabled={!ride.seats} onClick={() => update(ride.seats - 1)}>−</button>
-          <strong role="status">{ride.seats === 0 ? 'Ausgebucht' : ride.seats === 1 ? '1 Platz frei' : `${ride.seats} Plätze frei`}</strong>
-          <button className="btn btn-dark text-2xl" aria-label="Ein Platz mehr" disabled={ride.seats >= 4} onClick={() => update(ride.seats + 1)}>+</button>
-        </div>
+        <p role="status" className="rounded-lg bg-spargel p-4 text-xl font-bold">{ride.seats === 0 ? 'Vergeben' : 'Auto ist frei'}</p>
+        {ride.seats === 0 && <button className="btn btn-line" onClick={() => update(site.car.seats)}>Doch wieder frei</button>}
         {ride.seats > 0 && <>
           <button className="btn btn-main" onClick={() => window.location.assign(shareUrl(text))}>In WhatsApp teilen</button>
           <button className="btn btn-line" onClick={() => copy(text)}>{copied === text ? 'Kopiert' : 'Text kopieren'}</button>
-          <button className="btn btn-line" onClick={() => update(0)}>Ausgebucht</button>
+          <button className="btn btn-line" onClick={() => update(0)}>Vergeben</button>
         </>}
         <button className="btn underline" onClick={() => {
           if (window.confirm('Fahrt von der Website entfernen? Bitte Fahrgästen auch in WhatsApp absagen.')) void update('cancel');

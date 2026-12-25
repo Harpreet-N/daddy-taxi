@@ -1,6 +1,6 @@
 import { emptyBooking, legsOf, suggestPickup, totalOf, validateBooking, type Booking } from '../lib/booking';
-import { airportMessage, announcement, seatMessage } from '../lib/messages';
-import { airportPrice, homePrice } from '../lib/prices';
+import { airportMessage, announcement, rideMessage } from '../lib/messages';
+import { airportPrice, homePrice, offerTimes } from '../lib/prices';
 import { site } from '../config/site';
 import { DISTRICT_INFO, airportKilometres } from '../lib/districtInfo';
 import { DEUTSCH_WAGRAM, DISTRICTS, nearestDistrict } from '../lib/districts';
@@ -41,7 +41,14 @@ describe('Preise', () => {
   it('unterscheidet innere und äußere Bezirke', () => {
     expect(airportPrice(20)).toBe(airportPrice(1));
     expect(airportPrice(15)).toBeGreaterThan(airportPrice(1));
-    expect(homePrice(22)).toBeLessThan(homePrice(12));
+    expect(airportPrice(1)).toBe(42);
+    expect(airportPrice(12)).toBe(45);
+    expect([20, 21, 22].map(homePrice)).toEqual([25, 25, 25]);
+    expect(homePrice(12)).toBe(40);
+  });
+
+  it('bietet im Feierabend-Angebot halbe Stunden von 17 bis 19 Uhr an', () => {
+    expect(offerTimes).toEqual(['17:00', '17:30', '18:00', '18:30', '19:00']);
   });
 });
 
@@ -62,11 +69,11 @@ describe('Nachrichten', () => {
     expect(text).toContain('https://x.test/heimfahrt');
   });
 
-  it('Platzanfrage enthält Start, Ziel und Gesamtpreis', () => {
-    const text = seatMessage(ride, { pickupDistrict: 22, pickup: 'U1 Kagran', people: 2, name: 'Eva', english: false });
+  it('Anfrage enthält Start, Ziel und den Preis fürs ganze Auto', () => {
+    const text = rideMessage(ride, { pickupDistrict: 22, pickup: 'U1 Kagran', destination: '', people: 2, name: 'Eva', english: false });
     expect(text).toContain('Einstieg: U1 Kagran, 1220 Wien');
     expect(text).toContain('Ziel: Deutsch-Wagram');
-    expect(text).toContain(`zusammen ${homePrice(22) * 2} €`);
+    expect(text).toContain('Preis: 25 € fürs ganze Auto');
   });
 });
 
@@ -89,7 +96,7 @@ describe('Flughafenbuchung', () => {
     phone: '+43 660 1234567',
     payment: 'cash',
   };
-  const back: Booking = { ...base, back: true, backDate: '2027-01-12', backTime: '20:40', backFlight: 'os 881' };
+  const back: Booking = { ...base, back: true, backDate: '2027-01-12', backTime: '16:40', backFlight: 'os 881' };
   const check = (b: Booking) => Object.keys(validateBooking(b, de, now.getTime()));
   const outer = site.airportPrice.outer;
   const off = site.returnDiscountPerRide;
@@ -145,7 +152,7 @@ describe('Flughafenbuchung', () => {
   it('schreibt beide Fahrten, Kontakt und Zahlung in die Nachricht', () => {
     const text = airportMessage({ ...back, stops: [{ district: 7, street: 'A 1' }], payment: 'card' }, true);
     expect(text).toContain('FLUGHAFEN: hinbringen\nWann: 05.01.2027, 06:15 Uhr\nVon: Testgasse 1, 1150 Wien\nStopp 1: A 1, 1070 Wien\nNach: Flughafen Wien');
-    expect(text).toContain('RÜCKFAHRT: abholen\nWann: 12.01.2027, 20:40 Uhr (Landung)\nVon: Flughafen Wien');
+    expect(text).toContain('RÜCKFAHRT: abholen\nWann: 12.01.2027, 16:40 Uhr (Landung)\nVon: Flughafen Wien');
     expect(text).toContain('Flug: OS 881');
     expect(text).toContain('Zahlung: Karte');
     expect(text).toContain(`Gesamt: ${2 * (outer - off + site.stopPrice)} €`);

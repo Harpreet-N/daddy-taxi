@@ -1,6 +1,6 @@
 # Daddy Taxi
 
-Zwei Angebote, ein Auto: Flughafenfahrten ab Wien zum Fixpreis und Mitfahren auf Papas Heimweg nach Deutsch-Wagram.
+Zwei Angebote, ein Auto: Flughafenfahrten zum Fixpreis und das Feierabend-Angebot von Wien nach Deutsch-Wagram.
 
 ## Starten
 
@@ -26,18 +26,20 @@ Alles Veränderliche steht in `src/config/site.json`:
 | `airportWaitMinutes`, `freeCancelHours` | Wartezeit nach der Landung und Frist für kostenloses Absagen, erscheinen in den Fragen |
 | `trainClosureUntil` | Bis zu diesem Tag zeigt die Heimfahrt-Seite den Hinweis zur S-Bahn-Sperre |
 | `airportMinNoticeHours` | Mindestvorlauf für Flughafenfahrten in Stunden |
-| `usualHomeTime` | Übliche Heimfahrzeit, z. B. `"from": "18", "to": "20"`. Leer: wird nicht angezeigt. |
-| `homePricePerSeat` | Preis pro Person, Einstieg im 21./22. (`near`) oder in anderen Bezirken (`far`) |
+| `airportHours` | Flughafenfahrten nur in dieser Zeit (volle Stunden). Es zählt die Abholzeit, vom Flughafen weg die Landezeit. Das Formular lehnt andere Zeiten ab. |
+| `eveningOffer` | Feierabend-Angebot nach Deutsch-Wagram, Preis fürs ganze Auto: ab dem 20., 21. und 22. Bezirk (`near`), sonst (`far`). `from` und `to` sind volle Stunden, daraus entstehen Texte und Abholzeiten. |
 
 Solange `phone`, `siteUrl` oder das Impressum fehlen, setzt der Build jede Seite auf `noindex`.
 
 ## So läuft eine Heimfahrt
 
-1. Papa öffnet `/fahrer`, wählt Bezirk, Uhrzeit und freie Plätze und teilt die Nachricht im WhatsApp-Kanal.
+Im Feierabend-Angebot wählen Fahrgäste Tag und Uhrzeit selbst und schicken die Anfrage per WhatsApp. Fährt Papa zu einer anderen Zeit heim, sagt er es an:
+
+1. Papa öffnet `/fahrer`, wählt Bezirk und Uhrzeit und teilt die Nachricht im WhatsApp-Kanal.
 2. Der Link enthält die ganze Fahrt (`/heimfahrt?von=12&t=…&p=3`). Es gibt keine Datenbank. 20 Minuten nach der Abfahrt läuft er ab.
 3. Fahrgäste schicken ihre Anfrage per WhatsApp. Papa bestätigt schriftlich und teilt seinen Live-Standort nur mit ihnen.
 
-Die Seite weiß nicht, ob Plätze inzwischen vergeben sind. Dafür gibt es auf `/fahrer` fertige Antworten.
+Die Seite weiß ohne Supabase nicht, ob das Auto inzwischen vergeben ist. Dafür gibt es auf `/fahrer` fertige Antworten.
 
 ## Seiten und Sprachen
 
@@ -65,12 +67,12 @@ Ohne Supabase bleibt die bisherige WhatsApp-Funktion aktiv. Der Fahrer kann dann
 
 4. In `src/config/site.json` die Telefonnummer für private Anfragen, Domain und Impressum ergänzen. Optional den Kanal oder einen bewusst öffentlichen Gruppen-Einladungslink unter `whatsappChannelUrl` eintragen. Für eine private Gruppe das Feld leer lassen. Der Fahrer kann die Gruppe beim Teilen trotzdem auswählen.
 5. Neu bauen und per HTTPS bereitstellen. Auf dem Handy direkt `/fahrer` öffnen und zum Home-Bildschirm hinzufügen. Erst dann in der installierten App anmelden. Die Sitzung wird auf diesem Gerät gespeichert. Bei Verlust des Handys den Fahrer aus `taxi_drivers` entfernen und die Sitzung in Supabase widerrufen.
-6. Mit dem eigenen WhatsApp-Chat testen. Eine Fahrt einstellen, den Link auf einem zweiten Gerät öffnen, Plätze ändern, auf „Ausgebucht“ tippen und anschließend absagen. Prüfen, dass der alte Link keine neue Buchung anbietet.
+6. Mit dem eigenen WhatsApp-Chat testen. Eine Fahrt einstellen, den Link auf einem zweiten Gerät öffnen, auf „Vergeben“ tippen und anschließend absagen. Prüfen, dass der alte Link keine neue Buchung anbietet.
 
 ### Im Alltag
 
-Im Stand Bezirk wählen oder einmalig den Standort verwenden, Zeit und Plätze prüfen und „Ankündigen & WhatsApp öffnen“ antippen. Erst nach dem Speichern öffnet sich die Nachricht. In WhatsApp die Gruppe wählen und senden. Falls WhatsApp nicht öffnet, in der Fahrer-App erneut teilen oder den Text kopieren. Der Gruppenlink ist dafür nicht nötig.
+Im Stand Bezirk wählen oder einmalig den Standort verwenden, Zeit prüfen und „Ankündigen & WhatsApp öffnen“ antippen. Erst nach dem Speichern öffnet sich die Nachricht. In WhatsApp die Gruppe wählen und senden. Falls WhatsApp nicht öffnet, in der Fahrer-App erneut teilen oder den Text kopieren. Der Gruppenlink ist dafür nicht nötig.
 
-Jede Zusage erfolgt privat. Danach die freien Plätze mit − oder + anpassen. Bei null ist die Fahrt ausgebucht. Nach 20 Minuten ab Abfahrt verschwindet sie automatisch. Der Link mit `?fahrt=…` zeigt den aktuellen Stand. Bei einer Absage oder einer neuen Fahrt verliert er seine Gültigkeit. Bereits versandte WhatsApp-Texte ändern sich nicht. Absagen separat in WhatsApp mitteilen. Die früheren Links mit `?von=…` bleiben eigenständige Momentaufnahmen.
+Jede Zusage erfolgt privat. Danach auf „Vergeben“ tippen. In der Tabelle steht dann `seats = 0`, eine freie Fahrt hat 4. Nach 20 Minuten ab Abfahrt verschwindet sie automatisch. Der Link mit `?fahrt=…` zeigt den aktuellen Stand. Bei einer Absage oder einer neuen Fahrt verliert er seine Gültigkeit. Bereits versandte WhatsApp-Texte ändern sich nicht. Absagen separat in WhatsApp mitteilen. Die früheren Links mit `?von=…` bleiben eigenständige Momentaufnahmen.
 
 Die App nutzt Supabase Auth und die Data API direkt mit Row Level Security. Es gibt keine zusätzliche Serverfunktion, keinen automatischen Gruppenversand und keine Hintergrundortung. Fahrgastdaten gehen nicht an die Fahrten-Tabelle. Vor dem Start Datenschutzangaben mit der tatsächlichen Hosting- und Supabase-Konfiguration abgleichen.

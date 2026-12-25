@@ -1,6 +1,6 @@
 import { site } from '../config/site';
 import { DEUTSCH_WAGRAM } from './districts';
-import { airportMinutes, airportPrice } from './prices';
+import { airportHours, airportMinutes, airportPrice } from './prices';
 import { viennaDate } from './ride';
 
 export type Direction = 'to' | 'from';
@@ -142,11 +142,17 @@ const isPhone = (value: string) => {
   return /^\+?[\d\s()/-]+$/.test(value.trim()) && digits >= 8 && digits <= 15;
 };
 
+const clock = (hour: number) => `${String(hour).padStart(2, '0')}:00`;
+export const FIRST_PICKUP = clock(site.airportHours.from);
+export const LAST_PICKUP = clock(site.airportHours.to);
+const inHours = (time: string) => time >= FIRST_PICKUP && time <= LAST_PICKUP;
+
 export function validateBooking(b: Booking, t: <T>(de: T, en: T) => T, now = Date.now()): Errors {
   const e: Errors = {};
   const missingDistrict = t('Bitte den Bezirk wählen.', 'Please choose the district.');
   const missingStreet = t('Straße und Hausnummer fehlen.', 'Street and number are missing.');
   const missingFlight = t('Mit der Flugnummer sieht er, ob du später landest.', 'With the flight number he can see if you land late.');
+  const outsideHours = t(`Er fährt nur von ${airportHours.de}.`, `He only drives from ${airportHours.en}.`);
   const checkPlaces = (key: string, places: Place[]) =>
     places.forEach((place, i) => {
       if (!place.district) e[`${key}${i}.district`] = missingDistrict;
@@ -157,10 +163,12 @@ export function validateBooking(b: Booking, t: <T>(de: T, en: T) => T, now = Dat
   if (!b.street.trim()) e.street = missingStreet;
   if (!b.date) e.date = t('Welcher Tag?', 'Which day?');
   if (!b.time) e.time = t('Welche Uhrzeit?', 'What time?');
+  else if (!inHours(b.time)) e.time = outsideHours;
   if (b.date && b.time) {
     const hours = site.airportMinNoticeHours;
     const lead = viennaDate(b.date, b.time).getTime() - now;
     if (lead < 0) e.time = t('Dieser Zeitpunkt ist schon vorbei.', 'That time has already passed.');
+    else if (!inHours(b.time)) e.time = outsideHours;
     else if (lead < hours * 3_600_000)
       e.time = site.phone
         ? t(`Weniger als ${hours} Stunden vorher bitte anrufen: ${site.phone}`, `With less than ${hours} hours’ notice, please call: ${site.phone}`)
@@ -175,6 +183,7 @@ export function validateBooking(b: Booking, t: <T>(de: T, en: T) => T, now = Dat
     }
     if (!b.backDate) e.backDate = t('Welcher Tag?', 'Which day?');
     if (!b.backTime) e.backTime = t('Welche Uhrzeit?', 'What time?');
+    else if (!inHours(b.backTime)) e.backTime = outsideHours;
     if (b.date && b.time && b.backDate && b.backTime && viennaDate(b.backDate, b.backTime) <= viennaDate(b.date, b.time))
       e.backDate = t('Die Rückfahrt muss nach der Hinfahrt liegen.', 'The return must be after the outbound ride.');
     if (b.direction === 'to' && !b.backFlightLater && !b.backFlight.trim()) e.backFlight = missingFlight;
@@ -203,9 +212,9 @@ export function suggestPickup(takeoff: string, district: number, stops: number):
   if (!match) return null;
   const ride = district ? airportMinutes(district)[1] : 50;
   const minutes = Math.floor((Number(match[1]) * 60 + Number(match[2]) - BEFORE_TAKEOFF - ride - stops * 10) / 5) * 5;
-  const clock = (minutes + 1440) % 1440;
+  const start = (minutes + 1440) % 1440;
   return {
-    time: `${String(Math.floor(clock / 60)).padStart(2, '0')}:${String(clock % 60).padStart(2, '0')}`,
+    time: `${String(Math.floor(start / 60)).padStart(2, '0')}:${String(start % 60).padStart(2, '0')}`,
     dayBefore: minutes < 0,
   };
 }

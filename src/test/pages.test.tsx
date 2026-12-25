@@ -76,7 +76,7 @@ it('Fahrer: Ansage enthält einen Link, der wieder eine gültige Fahrt ergibt', 
   unmount();
   open(link);
   expect(screen.getByText('Meidling')).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Platz anfragen' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Fahrt anfragen' })).toBeInTheDocument();
 });
 
 it('Englisch hat eigene Adressen, und der Link einer Fahrt bleibt beim Umschalten erhalten', () => {
@@ -86,7 +86,7 @@ it('Englisch hat eigene Adressen, und der Link einer Fahrt bleibt beim Umschalte
   expect(toEnglish).toHaveAttribute('href', `/en/ride-home?${query}`);
   fireEvent.click(toEnglish);
   expect(document.documentElement.lang).toBe('en');
-  expect(screen.getByRole('heading', { name: 'Ask for a seat' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Request this ride' })).toBeInTheDocument();
 });
 
 it('Flughafen: Rückfahrt, Stopp und Bezirk aus dem Link landen in Preis und Nachricht', () => {
@@ -98,7 +98,7 @@ it('Flughafen: Rückfahrt, Stopp und Bezirk aus dem Link landen in Preis und Nac
   type('Flugnummer', 'OS 882');
   pick(/Hin und zurück/);
   type('Tag der Rückfahrt', '2099-01-09');
-  type('Abholzeit der Rückfahrt', '05:00');
+  type('Abholzeit der Rückfahrt', '06:00');
   fireEvent.click(screen.getByRole('button', { name: /Zwischenstopp hinzufügen/ }));
   type('Bezirk', '7');
   fireEvent.change(screen.getAllByLabelText('Straße und Hausnummer')[1], { target: { value: 'Neubaugasse 2' } });
@@ -109,7 +109,7 @@ it('Flughafen: Rückfahrt, Stopp und Bezirk aus dem Link landen in Preis und Nac
   expect(text).toContain('FLUGHAFEN: abholen');
   expect(text).toContain('RÜCKFAHRT: hinbringen');
   expect(text.match(/Neubaugasse/g)).toHaveLength(1);
-  expect(text).toContain('Gesamt: 108 €');
+  expect(text).toContain('Gesamt: 90 €');
 });
 
 it('zeigt jede Seite mit genau einer Hauptüberschrift', () => {
@@ -181,9 +181,8 @@ it('Fahrer: nochmal teilen behält die Abfahrtszeit, auch nach dem Neuladen', ()
     first.unmount();
     vi.advanceTimersByTime(5 * 60_000);
     open('/fahrer');
-    fireEvent.click(screen.getByRole('radio', { name: '1' }));
     fireEvent.click(screen.getByRole('button', { name: 'In WhatsApp teilen' }));
-    expect(linkOf(1)).toBe(linkOf(0).replace('p=3', 'p=1'));
+    expect(linkOf(1)).toBe(linkOf(0));
   } finally {
     vi.useRealTimers();
   }
@@ -212,29 +211,70 @@ it('Flughafen: Vorschlag aus der Abflugzeit wird übernommen, Deutsch-Wagram hat
   expect(screen.getByLabelText('Abholzeit')).toHaveValue('06:15');
 });
 
-it.each(['/', '/en'])('Startseite %s zeigt die Heimfahrt vor dem Flughafen', (path) => {
+it.each(['/', '/en'])('Startseite %s zeigt den Flughafen vor der Heimfahrt', (path) => {
   const { container } = open(path);
   const signs = container.querySelectorAll('main .sign');
-  expect(signs[0]).toHaveAttribute('href', path === '/' ? '/heimfahrt' : '/en/ride-home');
-  expect(signs[1]).toHaveAttribute('href', path === '/' ? '/flughafen' : '/en/airport');
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Deutsch-Wagram');
+  expect(signs[1]).toHaveAttribute('href', path === '/' ? '/heimfahrt' : '/en/ride-home');
+  expect(signs[0]).toHaveAttribute('href', path === '/' ? '/flughafen' : '/en/airport');
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Flughafen|airport/);
 });
 
-it('Heimfahrt ohne Link: schickt Bezirk und Zeitfenster erst nach Eingabe', () => {
+it('Feierabend-Angebot: Tag, Uhrzeit und Preis fürs ganze Auto gehen in die Nachricht', () => {
   open('/heimfahrt');
-  fireEvent.click(screen.getByText(/Du weißt schon/));
-  const submit = screen.getByRole('button', { name: /Zeitfenster per WhatsApp/ });
+  const submit = screen.getByRole('button', { name: 'Per WhatsApp anfragen' });
   fireEvent.click(submit);
   expect(windowOpen).not.toHaveBeenCalled();
-  type('Einstieg im Bezirk', '22');
-  expect(screen.getByText('10 € pro Person.')).toBeInTheDocument();
-  type('Einstieg im Bezirk', '14');
-  expect(screen.getByText('15 € pro Person.')).toBeInTheDocument();
-  type('Wann könntest du heute einsteigen?', '17 bis 19 Uhr');
+  expect(screen.getByRole('radio', { name: '17:00' })).toBeInvalid();
+  type('Tag', '2099-01-05');
+  pick('17:30');
+  type('Einstieg im Bezirk', '20');
+  pick('4');
+  type('Treffpunkt', 'Handelskai');
+  type('Dein Name', 'Eva');
+  type('Wohin in Deutsch-Wagram? (freiwillig)', 'Bahnhof');
   fireEvent.click(submit);
-  expect(sentText(windowOpen)).toContain('14. Bezirk nach Deutsch-Wagram');
-  expect(sentText(windowOpen)).toContain('17 bis 19 Uhr');
-  expect(screen.getByText('Jetzt noch abschicken')).toBeInTheDocument();
+  const text = sentText(windowOpen)!;
+  expect(text).toContain('Wann: 05.01.2099, 17:30 Uhr');
+  expect(text).toContain('Preis: 25 € fürs ganze Auto');
+  expect(text).toContain('Ziel: Bahnhof, 2232 Deutsch-Wagram');
+});
+
+it.each([
+  ['2026-12-25T15:00:00Z', '2026-12-25'],
+  ['2026-12-25T18:00:00Z', '2026-12-26'],
+])('Feierabend-Angebot: um %s ist %s vorausgewählt, zu knappe Zeiten gehen nicht raus', (now, day) => {
+  vi.useFakeTimers({ now: new Date(now) });
+  try {
+    open('/heimfahrt');
+    expect(screen.getByLabelText('Tag')).toHaveValue(day);
+    type('Tag', '2026-12-25');
+    pick('17:00');
+    vi.setSystemTime(new Date('2026-12-25T15:45:00Z'));
+    fireEvent.click(screen.getByRole('button', { name: 'Per WhatsApp anfragen' }));
+    expect(screen.getByRole('radio', { name: '17:00' })).toBeInvalid();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it('Flughafen: nur von 6 bis 18 Uhr, auch beim Vorschlag aus der Abflugzeit', () => {
+  open('/flughafen?bezirk=1');
+  const send = () => fireEvent.click(screen.getByRole('button', { name: 'Per WhatsApp anfragen' }));
+  type('Tag', '2099-01-05');
+  for (const [time, ok] of [['05:59', false], ['06:00', true], ['18:00', true], ['18:01', false]] as const) {
+    type('Abholzeit', time);
+    send();
+    if (ok) expect(screen.getByLabelText('Abholzeit')).toBeValid();
+    else expect(screen.getByLabelText('Abholzeit')).toBeInvalid();
+  }
+  expect(screen.getByText('Er fährt nur von 6 bis 18 Uhr.')).toBeInTheDocument();
+  const takeoff = 'Abflugzeit (wenn du sie weißt)';
+  type(takeoff, '07:00');
+  expect(screen.getByText(/müsste er dich schon um 04:20 abholen/)).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /übernehmen/ })).toBeNull();
+  type(takeoff, '22:30');
+  fireEvent.click(screen.getByRole('button', { name: '18:00 übernehmen' }));
+  expect(screen.getByLabelText('Abholzeit')).toHaveValue('18:00');
 });
 
 it('Flughafentaxi Deutsch-Wagram nennt den Preis pro Strecke in beiden Sprachen', () => {

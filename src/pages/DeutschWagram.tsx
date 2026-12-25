@@ -4,7 +4,7 @@ import { FaqList } from '../components/FaqList';
 import { site } from '../config/site';
 import { DEUTSCH_WAGRAM } from '../lib/districts';
 import { useLanguage } from '../lib/language';
-import { airportMinutes, airportPrice } from '../lib/prices';
+import { airportHours, airportMinutes, airportPrice, offerHours } from '../lib/prices';
 import { deutschWagramFaq } from '../lib/seo';
 
 export default function DeutschWagram() {
@@ -23,8 +23,8 @@ export default function DeutschWagram() {
           <h1>{t('Flughafentaxi Deutsch-Wagram', 'Airport taxi Deutsch-Wagram')}</h1>
           <p className="mt-4 max-w-[40rem] text-xl leading-normal">
             {t(
-              'Dein Fahrer wohnt selbst in Deutsch-Wagram. Er holt dich in der Früh zu Hause ab und bringt dich nach dem Urlaub wieder heim.',
-              'Your driver lives in Deutsch-Wagram himself. He picks you up at home in the morning and brings you back after your holiday.',
+              `Dein Fahrer wohnt selbst in Deutsch-Wagram. Von ${airportHours.de} holt er dich zu Hause ab und bringt dich nach dem Urlaub wieder heim.`,
+              `Your driver lives in Deutsch-Wagram himself. From ${airportHours.en} he picks you up at home and brings you back after your holiday.`,
             )}
           </p>
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -77,8 +77,8 @@ export default function DeutschWagram() {
           <h2>{t('Du arbeitest in Wien?', 'Do you work in Vienna?')}</h2>
           <p className="mb-6 mt-3 max-w-[40rem] text-lg text-spargel">
             {t(
-              'Nach seiner Schicht fährt er heim und hat Plätze frei. Du zahlst dann nur deinen Sitz.',
-              'After his shift he drives home and has empty seats. You only pay for yours.',
+              `Von ${offerHours.de} gibt es das Feierabend-Angebot: das ganze Auto ab ${site.eveningOffer.near} €.`,
+              `From ${offerHours.en} there is the after-work offer: the whole car from €${site.eveningOffer.near}.`,
             )}
           </p>
           <Link to={path('ride')} className="btn border-2 border-spargel hover:bg-spargel hover:text-ink">

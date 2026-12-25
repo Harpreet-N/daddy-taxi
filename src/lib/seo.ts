@@ -3,7 +3,7 @@ import { DISTRICT_GUIDE } from './districtGuide';
 import { DEUTSCH_WAGRAM, DISTRICTS, districtName } from './districts';
 import { DISTRICT_INFO, airportKilometres, districtPlaces } from './districtInfo';
 import { FAQ, type FaqItem } from './faq';
-import { airportMinutes, airportPrice, homePrice } from './prices';
+import { airportHours, airportMinutes, airportPrice, homePrice, offerHours } from './prices';
 import { DRIVER_PATH, ROUTES, districtPath, type Language, type RouteKey } from './routes';
 
 export interface PageMeta {
@@ -19,27 +19,27 @@ export interface PageMeta {
 
 const brand = site.brand;
 const { inner, deutschWagram } = site.airportPrice;
-const { near, far } = site.homePricePerSeat;
+const { near, far } = site.eveningOffer;
 
 /** Fragen zu einem Bezirk. Stehen sichtbar auf der Seite und wortgleich im Schema. */
 export function districtFaq(nr: number, language: Language): FaqItem[] {
   const name = districtName(nr);
   const [from, to] = airportMinutes(nr);
   const price = airportPrice(nr);
-  const seat = homePrice(nr);
+  const ride = homePrice(nr);
   const places = districtPlaces(nr, language);
   return language === 'de'
     ? [
         { q: `Was kostet das Flughafentaxi ab ${name}?`, a: `${price} € fürs ganze Auto, zum Flughafen oder zurück. Buchst du beide Strecken, zahlst du je ${price - site.returnDiscountPerRide} €.` },
         { q: `Wie lange dauert die Fahrt von ${name} zum Flughafen?`, a: `Meist ${from} bis ${to} Minuten für rund ${airportKilometres(nr)} Kilometer. Im Berufsverkehr plan lieber etwas mehr ein.` },
         { q: `Wo werde ich in ${name} abgeholt?`, a: `An jeder Adresse im ${nr}. Bezirk, auch bei Orten wie ${places[0]} oder ${places[1]}.` },
-        { q: `Kann ich von ${name} auch nach Deutsch-Wagram mitfahren?`, a: `Ja, wenn er nach der Schicht heimfährt. Ein Sitz ab ${name} kostet ${seat} €.` },
+        { q: `Was kostet das Taxi von ${name} nach Deutsch-Wagram?`, a: `Von ${offerHours.de} ${ride} € fürs ganze Auto. Das ist das Feierabend-Angebot, weil er dann selbst heimfährt.` },
       ]
     : [
         { q: `How much is an airport taxi from ${name}?`, a: `€${price} for the whole car, to the airport or back. If you book both ways, you pay €${price - site.returnDiscountPerRide} each way.` },
         { q: `How long does it take from ${name} to the airport?`, a: `Usually ${from} to ${to} minutes for about ${airportKilometres(nr)} kilometres. Allow a little more at rush hour.` },
         { q: `Where will I be picked up in ${name}?`, a: `At any address in district ${nr}, including places like ${places[0]} or ${places[1]}.` },
-        { q: `Can I also ride from ${name} to Deutsch-Wagram?`, a: `Yes, when he drives home after his shift. A seat from ${name} costs €${seat}.` },
+        { q: `How much is a taxi from ${name} to Deutsch-Wagram?`, a: `From ${offerHours.en} it is €${ride} for the whole car. That is the after-work offer, because he is driving home himself.` },
       ];
 }
 
@@ -51,13 +51,13 @@ export function deutschWagramFaq(language: Language): FaqItem[] {
     ? [
         { q: 'Was kostet das Taxi von Deutsch-Wagram zum Flughafen Wien?', a: `${price} € fürs ganze Auto, egal ob ihr zu zweit oder zu viert fahrt. Mit Rückfahrt sind es ${price - off} € pro Strecke.` },
         { q: 'Wie lange fährt man von Deutsch-Wagram zum Flughafen?', a: `Meist ${from} bis ${to} Minuten. Für die Abholzeit rechnen wir zwei Stunden am Flughafen dazu, bei Fernflügen besser drei.` },
-        { q: 'Holt er mich auch sehr früh am Morgen ab?', a: 'Frag einfach an, am besten ein, zwei Tage vorher. Er startet selbst in Deutsch-Wagram und muss nicht erst anreisen.' },
+        { q: 'Holt er mich auch sehr früh am Morgen ab?', a: `Ab ${site.airportHours.from} Uhr. Er startet selbst in Deutsch-Wagram und muss nicht erst anreisen. Frag am besten ein, zwei Tage vorher an.` },
         { q: 'Bringt er mich nach der Landung wieder heim?', a: `Ja. Buch die Rückfahrt gleich mit, dann schaut er nach deinem Flug und wartet in der Ankunftshalle. ${site.airportWaitMinutes} Minuten Wartezeit sind dabei.` },
       ]
     : [
         { q: 'How much is a taxi from Deutsch-Wagram to Vienna Airport?', a: `€${price} for the whole car, whether you are two or four. With a return trip it is €${price - off} each way.` },
         { q: 'How long does it take from Deutsch-Wagram to the airport?', a: `Usually ${from} to ${to} minutes. When choosing a pickup time, allow two hours at the airport, or three for long-haul flights.` },
-        { q: 'Will he pick me up very early in the morning?', a: 'Just ask, ideally a day or two ahead. He starts from Deutsch-Wagram himself and does not have to travel to you first.' },
+        { q: 'Will he pick me up very early in the morning?', a: `From ${site.airportHours.from}:00. He starts from Deutsch-Wagram himself and does not have to travel to you first. Ideally ask a day or two ahead.` },
         { q: 'Will he bring me home after landing?', a: `Yes. Book the return trip as well, and he will check your flight and wait in the arrivals hall. ${site.airportWaitMinutes} minutes of waiting are included.` },
       ];
 }
@@ -102,16 +102,16 @@ const businessSchema = {
 /** Titel höchstens 60 Zeichen, sonst kürzt Google. Jede Seite hat ihr eigenes Suchwort. */
 const TEXT: Record<RouteKey, Record<Language, [title: string, description: string]>> = {
   home: {
-    de: [`Taxi Wien – Deutsch-Wagram & Flughafen | ${brand}`, `Von Wien nach Deutsch-Wagram ab ${near} € pro Person mitfahren. Heimfahrten per WhatsApp anfragen oder ein Flughafentaxi zum Fixpreis ab ${inner} € buchen.`],
-    en: [`Vienna to Deutsch-Wagram & airport taxi | ${brand}`, `Share a ride home from Vienna to Deutsch-Wagram from €${near} per seat. Ask on WhatsApp or request a private Vienna Airport taxi from €${inner}.`],
+    de: [`Taxi Flughafen Wien & Deutsch-Wagram | ${brand}`, `Flughafentaxi in Wien von ${airportHours.de}, Fixpreis ab ${inner} €. Und von ${offerHours.de} nach Deutsch-Wagram zum Feierabend-Preis ab ${near} €.`],
+    en: [`Vienna Airport & Deutsch-Wagram taxi | ${brand}`, `Vienna airport taxi from ${airportHours.en}, fixed price from €${inner}. And from ${offerHours.en} to Deutsch-Wagram at the after-work price from €${near}.`],
   },
   airport: {
-    de: [`Flughafentaxi Wien buchen, hin und zurück | ${brand}`, `Taxi zum oder vom Flughafen Wien anfragen, auf Wunsch mit Rückfahrt und Zwischenstopp. Fixpreis sofort sehen, bar oder mit Karte zahlen.`],
-    en: [`Book a Vienna airport taxi, one way or return | ${brand}`, `Request a taxi to or from Vienna Airport, with return trip and stops if you like. See the fixed price at once, pay by cash or card.`],
+    de: [`Flughafentaxi Wien buchen, hin und zurück | ${brand}`, `Taxi zum oder vom Flughafen Wien, ${airportHours.de}, auf Wunsch mit Rückfahrt und Zwischenstopp. Fixpreis sofort sehen, bar oder mit Karte zahlen.`],
+    en: [`Book a Vienna airport taxi, one way or return | ${brand}`, `Request a taxi to or from Vienna Airport, ${airportHours.en}, with return trip and stops if you like. See the fixed price at once, pay by cash or card.`],
   },
   ride: {
-    de: [`Mitfahren von Wien nach Deutsch-Wagram ab ${near} € | ${brand}`, `Mit dem Taxi von Wien nach Deutsch-Wagram. Pro Person ${near} € ab dem 21. oder 22. Bezirk, sonst ${far} €. Abfahrt und Treffpunkt per WhatsApp vereinbaren.`],
-    en: [`Share a ride from Vienna to Deutsch-Wagram | ${brand}`, `Share a taxi to Deutsch-Wagram for €${near} per seat from Vienna districts 21 and 22 or €${far} from other districts. Arrange pickup on WhatsApp.`],
+    de: [`Taxi Wien – Deutsch-Wagram ab ${near} € | ${brand}`, `Taxi von Wien nach Deutsch-Wagram, ${offerHours.de}: ${near} € ab dem 20., 21. und 22. Bezirk, sonst ${far} €. Fixpreis fürs ganze Auto, Anfrage per WhatsApp.`],
+    en: [`Taxi Vienna to Deutsch-Wagram from €${near} | ${brand}`, `Taxi from Vienna to Deutsch-Wagram, ${offerHours.en}: €${near} from districts 20, 21 and 22, otherwise €${far}. Fixed price for the whole car.`],
   },
   faq: {
     de: [`Fragen zu Flughafentaxi und Heimfahrt | ${brand}`, `Preise, Bezahlung, Rückfahrt, Verspätung, Gepäck und Kindersitz: kurze Antworten zu Flughafentaxi Wien und Heimfahrt nach Deutsch-Wagram.`],
