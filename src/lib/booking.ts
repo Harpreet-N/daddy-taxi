@@ -1,5 +1,5 @@
 import { site } from '../config/site';
-import { DEUTSCH_WAGRAM } from './districts';
+import { isDistrict } from './districts';
 import { airportHours, airportMinutes, airportPrice } from './prices';
 import { viennaDate } from './ride';
 
@@ -88,9 +88,9 @@ export interface Leg {
   price: number;
 }
 
-/** Zwischenstopps gibt es nur in Wien. Von Deutsch-Wagram aus wären sie ein Umweg durch die ganze Stadt. */
+/** Zwischenstopps gibt es nur in Wien. Von den Orten außerhalb aus wären sie ein Umweg durch die ganze Stadt. */
 export const stopsAllowed = (b: Booking) =>
-  b.district !== DEUTSCH_WAGRAM && !(b.back && !b.backSame && b.backDistrict === DEUTSCH_WAGRAM);
+  ![b.district, b.back && !b.backSame ? b.backDistrict : 0].some((nr) => nr && !isDistrict(nr));
 
 /** Zerlegt die Buchung in eine oder zwei Fahrten. Preis, Übersicht und Nachricht rechnen alle damit. */
 export function legsOf(b: Booking): Leg[] {

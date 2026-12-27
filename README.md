@@ -22,7 +22,7 @@ Alles Veränderliche steht in `src/config/site.json`:
 | `siteUrl` | Domain, z. B. `https://www.example.at` |
 | `legal` | Angaben fürs Impressum |
 | `ads` | Google Ads. Leer: keine Cookies, kein Banner. Ist `id` (`AW-…`) gesetzt, fragt die Seite um Zustimmung und misst danach Anfragen (`requestLabel`) und Anrufe (`callLabel`) getrennt. |
-| `airportPrice` | Preis fürs ganze Auto, innere und äußere Bezirke, Deutsch-Wagram |
+| `airportPrice` | Preis fürs ganze Auto, innere und äußere Bezirke, Deutsch-Wagram, Strasshof und Groß-Enzersdorf. Steht bei `strasshof` oder `grossEnzersdorf` eine 0, erscheint der Ort nirgends |
 | `stopPrice`, `returnDiscountPerRide` | Preis pro Zwischenstopp und Rabatt pro Strecke bei Hin- und Rückfahrt |
 | `airportWaitMinutes`, `freeCancelHours` | Wartezeit nach der Landung und Frist für kostenloses Absagen, erscheinen in den Fragen |
 | `trainClosureUntil` | Bis zu diesem Tag zeigt die Heimfahrt-Seite den Hinweis zur S-Bahn-Sperre |

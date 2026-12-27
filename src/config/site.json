@@ -7,7 +7,7 @@
     "name": "Surjit Nehar",
     "address": "Flachgasse 22/3, 1150 Wien",
     "email": "surjit_nehar@yahoo.com",
-    "uid": "",
+    "uid": "ATU80849003",
     "gisa": "35585800",
     "authority": ""
   },
@@ -19,7 +19,9 @@
   "airportPrice": {
     "inner": 42,
     "outer": 45,
-    "deutschWagram": 62
+    "deutschWagram": 62,
+    "strasshof": 68,
+    "grossEnzersdorf": 50
   },
   "airportHours": {
     "from": 6,

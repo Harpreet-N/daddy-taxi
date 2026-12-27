@@ -6,6 +6,7 @@ import { DepartureBoard } from '../components/DepartureBoard';
 import { Landscape } from '../components/Landscape';
 import { site } from '../config/site';
 import { topQuestions } from '../lib/faq';
+import { TOWNS } from '../lib/districts';
 import { useLanguage } from '../lib/language';
 import { airportHours, offerHours } from '../lib/prices';
 
@@ -88,6 +89,7 @@ export default function Home() {
                 [t('1. bis 11. und 20. Bezirk', 'Districts 1 to 11 and 20'), airportPrice.inner],
                 [t('12. bis 19. und 21. bis 23. Bezirk', 'Districts 12 to 19 and 21 to 23'), airportPrice.outer],
                 ['Deutsch-Wagram', airportPrice.deutschWagram],
+                ...TOWNS.map((town) => [town.name, town.price]),
               ].map(([label, price]) => (
                 <div key={label} className="flex items-baseline justify-between gap-6 border-b-2 border-line py-5">
                   <dt className="text-lg leading-snug">{label}</dt>

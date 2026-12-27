@@ -1,3 +1,5 @@
+import { site } from '../config/site';
+
 /** Wiener Bezirke. lat/lng sind grobe Mittelpunkte, nur um am Handy den Bezirk vorzuschlagen. */
 export const DISTRICTS = [
   { nr: 1, name: 'Innere Stadt', lat: 48.208, lng: 16.371 },
@@ -30,10 +32,18 @@ export const isDistrict = (nr: number) => Number.isInteger(nr) && nr >= 1 && nr 
 /** Deutsch-Wagram zählt bei Flughafenfahrten wie ein Bezirk. Kennung ist die Postleitzahl. */
 export const DEUTSCH_WAGRAM = 2232;
 
-export const isAirportPlace = (nr: number) => isDistrict(nr) || nr === DEUTSCH_WAGRAM;
+/** Weitere Orte, nur für Flughafenfahrten. Kennung ist die Postleitzahl, `minutes` die übliche Fahrzeit. */
+export const ALL_TOWNS = [
+  { nr: 2231, name: 'Strasshof', price: site.airportPrice.strasshof, minutes: [35, 50] },
+  { nr: 2301, name: 'Groß-Enzersdorf', price: site.airportPrice.grossEnzersdorf, minutes: [25, 40] },
+];
+/** Ein Ort erscheint auf der Seite, sobald in site.json ein Preis über 0 steht. */
+export const TOWNS = ALL_TOWNS.filter((town) => town.price > 0);
+
+export const isAirportPlace = (nr: number) => isDistrict(nr) || nr === DEUTSCH_WAGRAM || TOWNS.some((town) => town.nr === nr);
 
 export const districtName = (nr: number) =>
-  nr === DEUTSCH_WAGRAM ? 'Deutsch-Wagram' : (DISTRICTS[nr - 1]?.name ?? '');
+  nr === DEUTSCH_WAGRAM ? 'Deutsch-Wagram' : (ALL_TOWNS.find((town) => town.nr === nr)?.name ?? DISTRICTS[nr - 1]?.name ?? '');
 
 /** Nächster Bezirk zur Position, oder null außerhalb von Wien. */
 export function nearestDistrict(lat: number, lng: number): number | null {

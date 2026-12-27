@@ -1,6 +1,6 @@
 import { site } from '../config/site';
 import { DISTRICT_GUIDE } from './districtGuide';
-import { DEUTSCH_WAGRAM, DISTRICTS, districtName } from './districts';
+import { DEUTSCH_WAGRAM, DISTRICTS, TOWNS, districtName } from './districts';
 import { DISTRICT_INFO, airportKilometres, districtPlaces } from './districtInfo';
 import { FAQ, type FaqItem } from './faq';
 import { airportHours, airportMinutes, airportPrice, homePrice, offerHours } from './prices';
@@ -123,6 +123,7 @@ const businessSchema = {
         { '@type': 'City', name: 'Wien', sameAs: 'https://www.wikidata.org/wiki/Q1741' },
         { '@type': 'Place', name: 'Flughafen Wien-Schwechat' },
         { '@type': 'City', name: 'Deutsch-Wagram' },
+        ...TOWNS.map((town) => ({ '@type': 'City', name: town.name })),
       ],
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
@@ -130,7 +131,7 @@ const businessSchema = {
         opens: clock(site.airportHours.from),
         closes: clock(site.eveningOffer.to),
       },
-      priceRange: `€${near}–€${deutschWagram}`,
+      priceRange: `€${near}–€${Math.max(deutschWagram, ...TOWNS.map((town) => town.price))}`,
       currenciesAccepted: 'EUR',
       paymentAccepted: 'Cash, Credit Card',
       contactPoint: { '@type': 'ContactPoint', telephone: site.phone.replace(/\s/g, ''), contactType: 'customer service', availableLanguage: ['German', 'English'] },
@@ -141,6 +142,7 @@ const businessSchema = {
           offer('Flughafentaxi Wien, 1. bis 11. und 20. Bezirk', inner),
           offer('Flughafentaxi Wien, 12. bis 19. und 21. bis 23. Bezirk', site.airportPrice.outer),
           offer('Flughafentaxi Deutsch-Wagram', deutschWagram),
+          ...TOWNS.map((town) => offer(`Flughafentaxi ${town.name}`, town.price)),
           offer('Wien 20., 21. und 22. Bezirk nach Deutsch-Wagram, Feierabend-Angebot', near),
           offer('Übriges Wien nach Deutsch-Wagram, Feierabend-Angebot', far),
         ],
@@ -160,7 +162,7 @@ export const llmsText = () => `# ${brand}
 - Wien, 1. bis 11. und 20. Bezirk: ${inner} €
 - Wien, 12. bis 19. und 21. bis 23. Bezirk: ${site.airportPrice.outer} €
 - Deutsch-Wagram (2232): ${deutschWagram} €
-- Hin- und Rückfahrt zusammen: ${site.returnDiscountPerRide} € Rabatt pro Strecke
+${TOWNS.map((town) => `- ${town.name} (${town.nr}): ${town.price} €\n`).join('')}- Hin- und Rückfahrt zusammen: ${site.returnDiscountPerRide} € Rabatt pro Strecke
 - Zwischenstopp in Wien: ${site.stopPrice} €, höchstens drei. Bei großen Umwegen mehr, der Preis wird vor der Zusage genannt
 - Nach der Landung ${site.airportWaitMinutes} Minuten Wartezeit inklusive, danach gegen Aufpreis
 

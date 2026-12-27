@@ -1,5 +1,5 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
-import { DEUTSCH_WAGRAM, DISTRICTS } from '../lib/districts';
+import { DEUTSCH_WAGRAM, DISTRICTS, TOWNS } from '../lib/districts';
 
 interface FieldProps {
   label: string;
@@ -64,6 +64,7 @@ export function DistrictField({
             </option>
           ))}
           {withDeutschWagram && <option value={DEUTSCH_WAGRAM}>Deutsch-Wagram</option>}
+          {withDeutschWagram && TOWNS.map((town) => <option key={town.nr} value={town.nr}>{town.name}</option>)}
         </select>
       )}
     </Field>

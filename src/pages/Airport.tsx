@@ -9,7 +9,7 @@ import { SendFallback } from '../components/SendFallback';
 import { StopsField } from '../components/StopsField';
 import { site } from '../config/site';
 import { emptyBooking, legsOf, stopsAllowed, totalOf, validateBooking, type Booking, type Errors } from '../lib/booking';
-import { districtName, isAirportPlace } from '../lib/districts';
+import { TOWNS, districtName, isAirportPlace } from '../lib/districts';
 import { focusFirstError } from '../lib/forms';
 import { airportHours } from '../lib/prices';
 import { useLanguage } from '../lib/language';
@@ -459,9 +459,16 @@ export default function Airport() {
       <section className="wrap py-14 sm:py-20">
         <h2 className="mb-6">{t('Preis nach Bezirk', 'Price by district')}</h2>
         <DistrictLinks />
-        <Link to={path('deutschWagram')} className="mt-6 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
-          {t(`Ab Deutsch-Wagram: ${site.airportPrice.deutschWagram} €`, `From Deutsch-Wagram: €${site.airportPrice.deutschWagram}`)}
-        </Link>
+        <p className="mt-6 flex flex-wrap gap-x-8">
+          <Link to={path('deutschWagram')} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+            {t(`Ab Deutsch-Wagram: ${site.airportPrice.deutschWagram} €`, `From Deutsch-Wagram: €${site.airportPrice.deutschWagram}`)}
+          </Link>
+          {TOWNS.map((town) => (
+            <Link key={town.nr} to={`?bezirk=${town.nr}`} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+              {t(`Ab ${town.name}: ${town.price} €`, `From ${town.name}: €${town.price}`)}
+            </Link>
+          ))}
+        </p>
       </section>
     </>
   );

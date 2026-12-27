@@ -3,7 +3,7 @@ import { airportMessage, announcement, rideMessage } from '../lib/messages';
 import { airportPrice, homePrice, offerTimes } from '../lib/prices';
 import { site } from '../config/site';
 import { DISTRICT_INFO, airportKilometres } from '../lib/districtInfo';
-import { DEUTSCH_WAGRAM, DISTRICTS, nearestDistrict } from '../lib/districts';
+import { ALL_TOWNS, DEUTSCH_WAGRAM, DISTRICTS, TOWNS, isAirportPlace, nearestDistrict } from '../lib/districts';
 import { FAQ } from '../lib/faq';
 import { districtFromSlug, districtPath, otherLanguagePath } from '../lib/routes';
 import { PAGES } from '../lib/seo';
@@ -198,5 +198,19 @@ describe('Seiten und SEO', () => {
 
   it('nennt nirgends die alte Marke', () => {
     expect(JSON.stringify([PAGES, FAQ, site])).not.toMatch(/cataleya/i);
+  });
+});
+
+describe('Orte außerhalb von Wien', () => {
+  it.each(ALL_TOWNS)('$name hat eigenen Preis, richtige Adresse und keine Stopps', (town) => {
+    const booking: Booking = { ...emptyBooking, district: town.nr, street: 'Hauptstraße 1', date: '2027-02-01', time: '09:00', stops: [{ district: 7, street: 'A 1' }] };
+    expect(totalOf(booking)).toBe(town.price);
+    expect(airportMessage(booking, false)).toContain(`Hauptstraße 1, ${town.nr} ${town.name}`);
+    expect(legsOf(booking)[0].stops).toEqual([]);
+  });
+
+  it('zeigt nur Orte mit Preis', () => {
+    for (const town of ALL_TOWNS) expect(isAirportPlace(town.nr)).toBe(town.price > 0);
+    expect(TOWNS.every((town) => town.price > 0)).toBe(true);
   });
 });

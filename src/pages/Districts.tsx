@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { DistrictLinks } from '../components/DistrictLinks';
 import { site } from '../config/site';
+import { TOWNS } from '../lib/districts';
 import { useLanguage } from '../lib/language';
 import { airportHours } from '../lib/prices';
 
@@ -27,6 +28,11 @@ export default function Districts() {
           <Link to={path('deutschWagram')} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
             {t(`Ab Deutsch-Wagram: ${site.airportPrice.deutschWagram} €`, `From Deutsch-Wagram: €${site.airportPrice.deutschWagram}`)}
           </Link>
+          {TOWNS.map((town) => (
+            <Link key={town.nr} to={`${path('airport')}?bezirk=${town.nr}`} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+              {t(`Ab ${town.name}: ${town.price} €`, `From ${town.name}: €${town.price}`)}
+            </Link>
+          ))}
           <Link to={path('compare')} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
             {t('Vergleich mit Zug, CAT und Bus', 'Compare with train, CAT and bus')}
           </Link>

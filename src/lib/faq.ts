@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { TOWNS } from './districts';
 import { airportHours, offerHours } from './prices';
 import type { Language, RouteKey } from './routes';
 
@@ -16,6 +17,10 @@ export interface FaqGroup {
 const { airportPrice: fare, eveningOffer: offer, car, stopPrice, returnDiscountPerRide: off, airportWaitMinutes: wait } = site;
 const { airportMinNoticeHours: notice, freeCancelHours: cancel } = site;
 
+const townPrices = TOWNS.map((town) => ({ de: ` Ab ${town.name}: ${town.price} €.`, en: ` From ${town.name}: €${town.price}.` }));
+/** „Deutsch-Wagram, Strasshof oder Groß-Enzersdorf“ */
+const outside = (or: string) => ['Deutsch-Wagram', ...TOWNS.map((town) => town.name)].join(', ').replace(/, ([^,]*)$/, ` ${or} $1`);
+
 /** Alle Fragen, einmal pro Sprache. Preise und Fristen kommen aus site.json. */
 export const FAQ: Record<Language, FaqGroup[]> = {
   de: [
@@ -24,7 +29,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
       items: [
         {
           q: 'Was kostet die Fahrt zum Flughafen Wien?',
-          a: `${fare.inner} € aus den Bezirken 1 bis 11 und 20, ${fare.outer} € aus allen anderen. Ab Deutsch-Wagram sind es ${fare.deutschWagram} €. Das gilt fürs ganze Auto und in beide Richtungen.`,
+          a: `${fare.inner} € aus den Bezirken 1 bis 11 und 20, ${fare.outer} € aus allen anderen. Ab Deutsch-Wagram sind es ${fare.deutschWagram} €.${townPrices.map((p) => p.de).join('')} Das gilt fürs ganze Auto und in beide Richtungen.`,
           link: { to: 'districts', label: 'Preise für alle Bezirke' },
         },
         {
@@ -110,7 +115,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Fährt er auch andere Strecken?',
-          a: 'Nein. Er fährt zwischen dem Flughafen und Wien oder Deutsch-Wagram, und am Abend von Wien nach Deutsch-Wagram.',
+          a: `Nein. Er fährt zwischen dem Flughafen und Wien, ${outside('oder')}, und am Abend von Wien nach Deutsch-Wagram.`,
         },
       ],
     },
@@ -121,7 +126,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
       items: [
         {
           q: 'How much is the ride to Vienna Airport?',
-          a: `€${fare.inner} from districts 1 to 11 and 20, €${fare.outer} from all others. From Deutsch-Wagram it is €${fare.deutschWagram}. That covers the whole car and applies in both directions.`,
+          a: `€${fare.inner} from districts 1 to 11 and 20, €${fare.outer} from all others. From Deutsch-Wagram it is €${fare.deutschWagram}.${townPrices.map((p) => p.en).join('')} That covers the whole car and applies in both directions.`,
           link: { to: 'districts', label: 'Prices for all districts' },
         },
         {
@@ -207,7 +212,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Does he drive anywhere else?',
-          a: 'No. He drives between the airport and Vienna or Deutsch-Wagram, and in the evening from Vienna home to Deutsch-Wagram.',
+          a: `No. He drives between the airport and Vienna, ${outside('or')}, and in the evening from Vienna home to Deutsch-Wagram.`,
         },
       ],
     },

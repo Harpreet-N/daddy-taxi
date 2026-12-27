@@ -1,6 +1,6 @@
 import { site } from '../config/site';
 import { legsOf, totalOf, type Booking, type Leg } from './booking';
-import { DEUTSCH_WAGRAM, districtName } from './districts';
+import { districtName, isDistrict } from './districts';
 import { homePrice } from './prices';
 import { formatTime, isToday, type Ride } from './ride';
 
@@ -24,9 +24,9 @@ export const telUrl = () => `tel:+${phoneDigits}`;
 const postcode = (district: number) => `1${String(district).padStart(2, '0')}0`;
 
 const address = (place: { street: string; district: number }) =>
-  place.district === DEUTSCH_WAGRAM
-    ? `${place.street.trim()}, 2232 Deutsch-Wagram`
-    : `${place.street.trim()}, ${postcode(place.district)} Wien`;
+  isDistrict(place.district)
+    ? `${place.street.trim()}, ${postcode(place.district)} Wien`
+    : `${place.street.trim()}, ${place.district} ${districtName(place.district)}`;
 
 function legLines(leg: Leg): string[] {
   const [year, month, day] = leg.date.split('-');
