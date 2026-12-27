@@ -12,6 +12,7 @@ import { emptyBooking, legsOf, stopsAllowed, totalOf, validateBooking, type Book
 import { TOWNS, districtName, isAirportPlace } from '../lib/districts';
 import { focusFirstError } from '../lib/forms';
 import { airportHours } from '../lib/prices';
+import { outside } from '../lib/faq';
 import { useLanguage } from '../lib/language';
 import { trackCall, trackRequest } from '../lib/ads';
 import { airportMessage, mailUrl, smsUrl, telUrl, whatsappUrl } from '../lib/messages';
@@ -112,8 +113,8 @@ export default function Airport() {
           <h1>{t('Zum Flughafen und zurück', 'To the airport and back')}</h1>
           <p className="mt-4 max-w-[38rem] text-xl leading-normal">
             {t(
-              `Von ${airportHours.de}, ab Wien oder Deutsch-Wagram. Zum Fixpreis und immer mit demselben Fahrer.`,
-              `From ${airportHours.en}, from Vienna or Deutsch-Wagram. At a fixed price and always with the same driver.`,
+              `Von ${airportHours.de}, ab Wien, ${outside('oder')}. Zum Fixpreis und immer mit demselben Fahrer.`,
+              `From ${airportHours.en}, from Vienna, ${outside('or')}. At a fixed price and always with the same driver.`,
             )}
           </p>
         </div>

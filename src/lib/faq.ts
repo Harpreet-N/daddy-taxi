@@ -19,7 +19,7 @@ const { airportMinNoticeHours: notice, freeCancelHours: cancel } = site;
 
 const townPrices = TOWNS.map((town) => ({ de: ` Ab ${town.name}: ${town.price} €.`, en: ` From ${town.name}: €${town.price}.` }));
 /** „Deutsch-Wagram, Strasshof oder Groß-Enzersdorf“ */
-const outside = (or: string) => ['Deutsch-Wagram', ...TOWNS.map((town) => town.name)].join(', ').replace(/, ([^,]*)$/, ` ${or} $1`);
+export const outside = (or: string) => ['Deutsch-Wagram', ...TOWNS.map((town) => town.name)].join(', ').replace(/, ([^,]*)$/, ` ${or} $1`);
 
 /** Alle Fragen, einmal pro Sprache. Preise und Fristen kommen aus site.json. */
 export const FAQ: Record<Language, FaqGroup[]> = {

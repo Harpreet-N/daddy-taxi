@@ -5,7 +5,7 @@ import { FaqList } from '../components/FaqList';
 import { DepartureBoard } from '../components/DepartureBoard';
 import { Landscape } from '../components/Landscape';
 import { site } from '../config/site';
-import { topQuestions } from '../lib/faq';
+import { topQuestions, outside } from '../lib/faq';
 import { TOWNS } from '../lib/districts';
 import { useLanguage } from '../lib/language';
 import { airportHours, offerHours } from '../lib/prices';
@@ -74,8 +74,8 @@ export default function Home() {
             <h2>{t('Zum Flughafen: ein Preis, fix ausgemacht', 'To the airport: one price, agreed upfront')}</h2>
             <p className="mt-4 max-w-[34rem] text-lg">
               {t(
-                `Von ${airportHours.de}, hin oder zurück, aus ganz Wien und aus Deutsch-Wagram. Der Preis gilt fürs ganze Auto, egal ob du allein fährst oder zu viert.`,
-                `From ${airportHours.en}, there or back, from anywhere in Vienna and from Deutsch-Wagram. The price covers the whole car, whether you travel alone or as four.`,
+                `Von ${airportHours.de}, hin oder zurück, aus ganz Wien, ${outside('und')}. Der Preis gilt fürs ganze Auto, egal ob du allein fährst oder zu viert.`,
+                `From ${airportHours.en}, there or back, from anywhere in Vienna, ${outside('and')}. The price covers the whole car, whether you travel alone or as four.`,
               )}
             </p>
             <Link to={path('airport')} className="btn btn-dark mt-8">
