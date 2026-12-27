@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { missingSetup, site } from '../config/site';
+import { adsEnabled, reopenConsent, trackCall } from '../lib/ads';
 import { useLanguage } from '../lib/language';
 import { telUrl } from '../lib/messages';
+import { ConsentBanner } from './ConsentBanner';
 import { DRIVER_PATH, otherLanguagePath } from '../lib/routes';
 
 function Header() {
@@ -65,7 +67,7 @@ function Footer() {
           <p className="font-sign text-2xl font-bold text-spargel-light">{site.brand}</p>
           <p className="mt-1">{t('Ein Auto zwischen Wien und Deutsch-Wagram.', 'One car between Vienna and Deutsch-Wagram.')}</p>
           {site.phone && (
-            <a href={telUrl()} className={link}>
+            <a href={telUrl()} onClick={trackCall} className={link}>
               {site.phone}
             </a>
           )}
@@ -74,8 +76,12 @@ function Footer() {
           <Link to={path('faq')} className={link}>{t('Fragen', 'Questions')}</Link>
           <Link to={path('districts')} className={link}>{t('Bezirke und Preise', 'Districts and prices')}</Link>
           <Link to={path('deutschWagram')} className={link}>{t('Flughafentaxi Deutsch-Wagram', 'Airport taxi Deutsch-Wagram')}</Link>
+          <Link to={path('compare')} className={link}>{t('Taxi, Zug oder Bus?', 'Taxi, train or bus?')}</Link>
           <Link to={path('imprint')} className={link}>{t('Impressum', 'Legal notice')}</Link>
           <Link to={path('privacy')} className={link}>{t('Datenschutz', 'Privacy')}</Link>
+          {adsEnabled() && (
+            <button type="button" onClick={reopenConsent} className={link}>{t('Cookie-Einstellungen', 'Cookie settings')}</button>
+          )}
           <Link to={DRIVER_PATH} className={link}>{t('Für Papa', 'For Dad')}</Link>
         </nav>
       </div>
@@ -95,6 +101,7 @@ export function Layout({ children }: { children: ReactNode }) {
           Nur beim Entwickeln sichtbar. In src/config/site.json fehlt noch: {missingSetup.join(', ')}
         </p>
       )}
+      <ConsentBanner />
       <Header />
       <main id="inhalt" tabIndex={-1} className="flex-1 !outline-none">{children}</main>
       <Footer />

@@ -8,7 +8,7 @@ import { announcement, shareUrl } from '../lib/messages';
 import { formatTime, nextTime, rideStatus, rideToQuery, type Ride } from '../lib/ride';
 import { forget, load, save } from '../lib/storage';
 
-const LAST_RIDE_KEY = 'daddytaxi-last-ride';
+const LAST_RIDE_KEY = 'papataxi-last-ride';
 const MINUTE = 60_000;
 
 /** Papas Seite. Bewusst nur auf Deutsch, mit großen Flächen und drei Schritten. */

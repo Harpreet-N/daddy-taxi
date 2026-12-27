@@ -20,7 +20,7 @@ export default function Home() {
             <h1>{t('Mein Papa fährt dich zum Flughafen.', 'My dad will drive you to the airport.')}</h1>
             <p className="mt-5 max-w-[34rem] text-xl leading-normal">
               {t(
-                `Von ${airportHours.de} aus ganz Wien, das ganze Auto ab ${airportPrice.inner} €. Von ${offerHours.de} bringt er dich auch günstig nach Deutsch-Wagram.`,
+                `Von ${airportHours.de} aus ganz Wien, das ganze Auto ab ${airportPrice.inner}\u00a0€. Von ${offerHours.de} bringt er dich auch günstig nach Deutsch-Wagram.`,
                 `From ${airportHours.en}, from anywhere in Vienna, the whole car from €${airportPrice.inner}. From ${offerHours.en} he also takes you to Deutsch-Wagram for less.`,
               )}
             </p>

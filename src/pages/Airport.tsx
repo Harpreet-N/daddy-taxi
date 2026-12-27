@@ -13,11 +13,12 @@ import { districtName, isAirportPlace } from '../lib/districts';
 import { focusFirstError } from '../lib/forms';
 import { airportHours } from '../lib/prices';
 import { useLanguage } from '../lib/language';
+import { trackCall, trackRequest } from '../lib/ads';
 import { airportMessage, mailUrl, smsUrl, telUrl, whatsappUrl } from '../lib/messages';
 import { viennaDay } from '../lib/ride';
 import { forget, load, save } from '../lib/storage';
 
-const DRAFT_KEY = 'daddytaxi-airport';
+const DRAFT_KEY = 'papataxi-airport';
 
 const count = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => ({ value: from + i, label: String(from + i) }));
@@ -94,6 +95,7 @@ export default function Airport() {
     const url = via === 'sms' ? smsUrl(text) : via === 'mail' ? mailUrl('Flughafenfahrt', text) : whatsappUrl(text);
     if (via === 'sms' || via === 'mail') window.location.href = url;
     else window.open(url, '_blank', 'noopener');
+    trackRequest(total);
     setSent({ text, url });
   }
 
@@ -425,7 +427,7 @@ export default function Airport() {
               </button>
             )}
             {site.phone && (
-              <a href={telUrl()} className="inline-flex min-h-[44px] items-center justify-center font-semibold underline underline-offset-4">
+              <a href={telUrl()} onClick={trackCall} className="inline-flex min-h-[44px] items-center justify-center font-semibold underline underline-offset-4">
                 {t('Anrufen:', 'Call:')} {site.phone}
               </a>
             )}

@@ -1,14 +1,20 @@
 {
-  "brand": "Daddy Taxi",
-  "phone": "",
+  "brand": "Papa Taxi",
+  "phone": "+43 699 10446203",
   "whatsappChannelUrl": "",
-  "siteUrl": "",
+  "siteUrl": "https://www.papataxi.at",
   "legal": {
-    "name": "",
-    "address": "",
-    "email": "",
+    "name": "Surjit Nehar",
+    "address": "Flachgasse 22/3, 1150 Wien",
+    "email": "surjit_nehar@yahoo.com",
     "uid": "",
+    "gisa": "35585800",
     "authority": ""
+  },
+  "ads": {
+    "id": "",
+    "requestLabel": "",
+    "callLabel": ""
   },
   "airportPrice": {
     "inner": 42,
@@ -35,5 +41,6 @@
   "returnDiscountPerRide": 2,
   "airportWaitMinutes": 60,
   "freeCancelHours": 24,
+  "transitChecked": "2026-12-27",
   "trainClosureUntil": "2027-10-31"
 }

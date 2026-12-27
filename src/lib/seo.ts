@@ -62,6 +62,23 @@ export function deutschWagramFaq(language: Language): FaqItem[] {
       ];
 }
 
+/** Fragen auf der Vergleichsseite. Fahrpreise der Öffis: Stand siehe `transitChecked` in site.json. */
+export function compareFaq(language: Language): FaqItem[] {
+  return language === 'de'
+    ? [
+        { q: 'Fährt die S7 zum Flughafen Wien?', a: 'Ja, aber bis Ende Oktober 2027 nur zwischen St. Marx und dem Flughafen. Von Floridsdorf, Praterstern oder Wien Mitte kommst du mit ihr nicht direkt hin. In St. Marx halten die Straßenbahnen 18 und 71.' },
+        { q: 'Fährt der CAT?', a: 'Nicht als Zug. Bis Ende Oktober 2027 fahren stattdessen Busse zwischen Wien Mitte und dem Flughafen, bis zu fünfmal pro Stunde.' },
+        { q: 'Was ist am günstigsten?', a: 'Der Zug ab Wien Hauptbahnhof. Railjet, Intercity und REX7 kosten mit einem Einzelticket 5,50 € pro Person. Wer schon ein Ticket für die Kernzone Wien hat, zahlt nur das Stück ab der Stadtgrenze.' },
+        { q: 'Ab wann lohnt sich ein Taxi?', a: `Zu viert mit dem CAT-Bus zahlt ihr 59,60 €, im Taxi ${inner} bis ${site.airportPrice.outer} €, und zwar ab der Haustür. Allein mit Handgepäck ist der Zug fast immer günstiger.` },
+      ]
+    : [
+        { q: 'Does the S7 run to Vienna Airport?', a: 'Yes, but until the end of October 2027 only between St. Marx and the airport. It does not take you there directly from Floridsdorf, Praterstern or Wien Mitte. Trams 18 and 71 stop at St. Marx.' },
+        { q: 'Is the CAT running?', a: 'Not as a train. Until the end of October 2027 buses run between Wien Mitte and the airport instead, up to five times an hour.' },
+        { q: 'What is the cheapest way?', a: 'The train from Wien Hauptbahnhof. Railjet, Intercity and REX7 cost €5.50 per person with a single ticket. If you already have a ticket for Vienna’s core zone, you only pay for the part beyond the city limits.' },
+        { q: 'When is a taxi worth it?', a: `Four people pay €59.60 on the CAT bus and €${inner} to €${site.airportPrice.outer} in a taxi, which also picks you up at your door. If you travel alone with hand luggage, the train is almost always cheaper.` },
+      ];
+}
+
 const faqSchema = (items: FaqItem[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -83,21 +100,85 @@ const breadcrumbs = (nr: number, language: Language): object[] =>
       ]
     : [];
 
+/** "Straße 1, 1150 Wien" in die Felder zerlegt, die Google erwartet. */
+const [, street, zip, city] = /^(.*), (\d{4}) (.*)$/.exec(site.legal.address) ?? [];
+const clock = (hour: number) => `${String(hour).padStart(2, '0')}:00`;
+const offer = (name: string, price: number) => ({ '@type': 'Offer', name, price, priceCurrency: 'EUR' });
+
 const businessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'TaxiService',
-  name: brand,
-  ...(site.siteUrl && { url: site.siteUrl }),
-  areaServed: ['Wien', 'Flughafen Wien-Schwechat', 'Deutsch-Wagram'],
-  provider: {
-    '@type': 'LocalBusiness',
-    name: site.legal.name || brand,
-    ...(site.phone && { telephone: site.phone }),
-    ...(site.legal.address && { address: site.legal.address }),
-    paymentAccepted: 'Cash, Credit Card',
-    priceRange: `€${near}–€${Math.max(...Object.values(site.airportPrice))}`,
-  },
+  '@graph': [
+    {
+      '@type': ['LocalBusiness', 'TaxiService'],
+      '@id': `${site.siteUrl}/#business`,
+      name: brand,
+      url: `${site.siteUrl}/`,
+      image: `${site.siteUrl}/og.png`,
+      logo: `${site.siteUrl}/icon-512.png`,
+      founder: { '@type': 'Person', name: site.legal.name },
+      telephone: site.phone.replace(/\s/g, ''),
+      email: site.legal.email,
+      ...(street && { address: { '@type': 'PostalAddress', streetAddress: street, postalCode: zip, addressLocality: city, addressCountry: 'AT' } }),
+      areaServed: [
+        { '@type': 'City', name: 'Wien', sameAs: 'https://www.wikidata.org/wiki/Q1741' },
+        { '@type': 'Place', name: 'Flughafen Wien-Schwechat' },
+        { '@type': 'City', name: 'Deutsch-Wagram' },
+      ],
+      openingHoursSpecification: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: clock(site.airportHours.from),
+        closes: clock(site.eveningOffer.to),
+      },
+      priceRange: `€${near}–€${deutschWagram}`,
+      currenciesAccepted: 'EUR',
+      paymentAccepted: 'Cash, Credit Card',
+      contactPoint: { '@type': 'ContactPoint', telephone: site.phone.replace(/\s/g, ''), contactType: 'customer service', availableLanguage: ['German', 'English'] },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Fixpreise fürs ganze Auto',
+        itemListElement: [
+          offer('Flughafentaxi Wien, 1. bis 11. und 20. Bezirk', inner),
+          offer('Flughafentaxi Wien, 12. bis 19. und 21. bis 23. Bezirk', site.airportPrice.outer),
+          offer('Flughafentaxi Deutsch-Wagram', deutschWagram),
+          offer('Wien 20., 21. und 22. Bezirk nach Deutsch-Wagram, Feierabend-Angebot', near),
+          offer('Übriges Wien nach Deutsch-Wagram, Feierabend-Angebot', far),
+        ],
+      },
+    },
+    { '@type': 'WebSite', '@id': `${site.siteUrl}/#website`, url: `${site.siteUrl}/`, name: brand, inLanguage: ['de-AT', 'en'], publisher: { '@id': `${site.siteUrl}/#business` } },
+  ],
 };
+
+/** Kurzfassung für ChatGPT und andere KI-Suchen. Kommt aus denselben Preisen wie die Seite. */
+export const llmsText = () => `# ${brand}
+
+> Taxi in Wien mit einem Auto und einem Fahrer, ${site.legal.name}. Fixpreise zum Flughafen Wien-Schwechat (VIE) und abends von Wien nach Deutsch-Wagram.
+> Vienna taxi with one car and one driver. Fixed prices to Vienna International Airport (VIE) and, in the evening, from Vienna to Deutsch-Wagram.
+
+## Flughafentaxi (täglich, ${airportHours.de}, Preis fürs ganze Auto, pro Strecke)
+- Wien, 1. bis 11. und 20. Bezirk: ${inner} €
+- Wien, 12. bis 19. und 21. bis 23. Bezirk: ${site.airportPrice.outer} €
+- Deutsch-Wagram (2232): ${deutschWagram} €
+- Hin- und Rückfahrt zusammen: ${site.returnDiscountPerRide} € Rabatt pro Strecke
+- Zwischenstopp in Wien: ${site.stopPrice} €, höchstens drei
+- Nach der Landung ${site.airportWaitMinutes} Minuten Wartezeit inklusive
+
+## Feierabend-Angebot von Wien nach Deutsch-Wagram (täglich, ${offerHours.de}, Preis fürs ganze Auto)
+- Ab dem 20., 21. und 22. Bezirk: ${near} €
+- Ab allen anderen Bezirken: ${far} €
+
+## Gut zu wissen
+- Auto: ${site.car.name}, bis zu ${site.car.seats} Personen und ${site.car.cases} Koffer
+- Kein Kindersitz im Auto, eigene Sitze sind willkommen
+- Bezahlung am Ende der Fahrt, bar oder mit Karte
+- Kostenlos absagen bis ${site.freeCancelHours} Stunden vorher
+- Anfrage per WhatsApp oder Telefon: ${site.phone}. Fix ist die Fahrt, sobald der Fahrer zusagt.
+
+## Seiten
+${(['airport', 'ride', 'deutschWagram', 'districts', 'compare', 'faq', 'imprint'] as const).map((key) => `- [${TEXT[key].de[0].split(' | ')[0]}](${site.siteUrl}${ROUTES[key].de})`).join('\n')}
+- [English version](${site.siteUrl}${ROUTES.home.en})
+`;
 
 /** Titel höchstens 60 Zeichen, sonst kürzt Google. Jede Seite hat ihr eigenes Suchwort. */
 const TEXT: Record<RouteKey, Record<Language, [title: string, description: string]>> = {
@@ -120,6 +201,10 @@ const TEXT: Record<RouteKey, Record<Language, [title: string, description: strin
   deutschWagram: {
     de: [`Flughafentaxi Deutsch-Wagram: ${deutschWagram} € Fixpreis | ${brand}`, `Flughafentaxi von 2232 Deutsch-Wagram zum Flughafen Wien oder retour für ${deutschWagram} € pro Strecke. Dein Fahrer aus dem Ort holt dich vor der Tür ab.`],
     en: [`Airport taxi Deutsch-Wagram: €${deutschWagram} fixed price`, `Taxi between 2232 Deutsch-Wagram and Vienna Airport for €${deutschWagram} one way. A local driver picks you up at your door. Room for ${site.car.seats} passengers.`],
+  },
+  compare: {
+    de: ['Zum Flughafen Wien: S7, CAT, Zug, Bus oder Taxi?', 'S7 nur bis St. Marx, CAT als Bus: So kommst du bis Oktober 2027 zum Flughafen Wien. Alle Wege mit Fahrzeit und Preis für eine und vier Personen.'],
+    en: ['Getting to Vienna Airport: train, CAT, bus or taxi?', 'The S7 stops at St. Marx and the CAT is a bus. All ways to Vienna Airport until October 2027, with travel time and price for one and four people.'],
   },
   districts: {
     de: [`Taxi Flughafen Wien: Preise nach Bezirk | ${brand}`, `Was kostet das Taxi zum Flughafen Wien? Fixpreis und Fahrzeit für jeden der 23 Bezirke und Deutsch-Wagram, ab ${inner} € fürs ganze Auto.`],
@@ -146,7 +231,7 @@ export const PAGES: PageMeta[] = [
         description,
         alternate: ROUTES[key][other(language)],
         jsonLd:
-          key === 'home' ? [businessSchema] : key === 'deutschWagram' ? [faqSchema(deutschWagramFaq(language))] : key === 'faq' ? [faqSchema(FAQ[language].flatMap((group) => group.items))] : undefined,
+          key === 'home' ? [businessSchema] : key === 'compare' ? [faqSchema(compareFaq(language))] : key === 'deutschWagram' ? [faqSchema(deutschWagramFaq(language))] : key === 'faq' ? [faqSchema(FAQ[language].flatMap((group) => group.items))] : undefined,
       };
     }),
   ),

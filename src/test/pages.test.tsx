@@ -160,14 +160,14 @@ it('Heimfahrt: merkt sich den Treffpunkt nur mit Häkchen und bietet einen Auswe
   const first = open(link);
   send();
   expect(screen.getByRole('link', { name: 'Nochmal öffnen' })).toHaveAttribute('href', expect.stringContaining('Kagran'));
-  expect(localStorage.getItem('daddytaxi-rider')).toBeNull();
+  expect(localStorage.getItem('papataxi-rider')).toBeNull();
   fireEvent.click(box());
   send();
   first.unmount();
   open(link);
   expect(screen.getByLabelText('Treffpunkt')).toHaveValue('U1 Kagran');
   fireEvent.click(box());
-  expect(localStorage.getItem('daddytaxi-rider')).toBeNull();
+  expect(localStorage.getItem('papataxi-rider')).toBeNull();
 });
 
 it('Fahrer: nochmal teilen behält die Abfahrtszeit, auch nach dem Neuladen', () => {

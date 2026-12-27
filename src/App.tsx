@@ -6,6 +6,7 @@ import { LanguageProvider } from './lib/language';
 import { DRIVER_PATH, ROUTES, type Language } from './lib/routes';
 import { pageMeta } from './lib/seo';
 import Airport from './pages/Airport';
+import Compare from './pages/Compare';
 import DeutschWagram from './pages/DeutschWagram';
 import District from './pages/District';
 import Districts from './pages/Districts';
@@ -44,6 +45,7 @@ export const AppRoutes = () => (
           <Route key={`ride-${l}`} path={ROUTES.ride[l]} element={<HomeRide />} />,
           <Route key={`faq-${l}`} path={ROUTES.faq[l]} element={<Faq />} />,
           <Route key={`deutsch-wagram-${l}`} path={ROUTES.deutschWagram[l]} element={<DeutschWagram />} />,
+          <Route key={`compare-${l}`} path={ROUTES.compare[l]} element={<Compare />} />,
           <Route key={`districts-${l}`} path={ROUTES.districts[l]} element={<Districts />} />,
           <Route key={`district-${l}`} path={`${ROUTES.districts[l]}/:slug`} element={<District />} />,
           <Route key={`imprint-${l}`} path={ROUTES.imprint[l]} element={<Imprint />} />,

@@ -12,12 +12,13 @@ import { focusFirstError } from '../lib/forms';
 import { TrainClosure } from '../components/TrainClosure';
 import { useLanguage } from '../lib/language';
 import { configured, useDeparture } from '../lib/live';
+import { trackRequest } from '../lib/ads';
 import { rideMessage, whatsappUrl } from '../lib/messages';
 import { homePrice, offerHours, offerTimes } from '../lib/prices';
 import { formatTime, isToday, rideFromQuery, rideStatus, viennaDate, viennaDay, type Ride, type RideStatus } from '../lib/ride';
 import { forget, load, save } from '../lib/storage';
 
-const RIDER_KEY = 'daddytaxi-rider';
+const RIDER_KEY = 'papataxi-rider';
 
 interface Rider {
   district: number;
@@ -87,6 +88,7 @@ function RideForm({ ride, late = false }: { ride?: Ride; late?: boolean }) {
     const text = rideMessage(ride ?? { date, time: time! }, { pickupDistrict, pickup, destination, people, name, english: language === 'en' });
     const url = whatsappUrl(text);
     window.open(url, '_blank', 'noopener');
+    trackRequest(homePrice(pickupDistrict));
     setSent({ text, url });
   }
 

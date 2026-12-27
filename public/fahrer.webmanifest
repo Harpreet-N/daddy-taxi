@@ -1,8 +1,8 @@
 {
   "id": "/fahrer",
   "lang": "de",
-  "name": "Daddy Taxi – Fahrer",
-  "short_name": "Daddy Taxi",
+  "name": "Papa Taxi – Fahrer",
+  "short_name": "Papa Taxi",
   "start_url": "/fahrer",
   "scope": "/fahrer",
   "display": "standalone",

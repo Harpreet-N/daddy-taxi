@@ -1,4 +1,4 @@
-/** Kompakter SUV von der Seite, gezeichnet für Daddy Taxi. Blickt nach rechts. 200 x 92 Einheiten. */
+/** Kompakter SUV von der Seite, gezeichnet für Papa Taxi. Blickt nach rechts. 200 x 92 Einheiten. */
 export function Car() {
   return (
     <g>

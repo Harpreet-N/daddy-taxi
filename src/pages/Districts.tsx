@@ -23,9 +23,12 @@ export default function Districts() {
       <div className="wrap py-12 sm:py-16">
         <h2 className="mb-6">{t('Wähl deinen Bezirk', 'Choose your district')}</h2>
         <DistrictLinks />
-        <p className="mt-6">
+        <p className="mt-6 flex flex-wrap gap-x-8">
           <Link to={path('deutschWagram')} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
             {t(`Ab Deutsch-Wagram: ${site.airportPrice.deutschWagram} €`, `From Deutsch-Wagram: €${site.airportPrice.deutschWagram}`)}
+          </Link>
+          <Link to={path('compare')} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+            {t('Vergleich mit Zug, CAT und Bus', 'Compare with train, CAT and bus')}
           </Link>
         </p>
         <Link to={path('airport')} className="btn btn-main mt-10">

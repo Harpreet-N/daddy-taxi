@@ -3,7 +3,7 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router';
 import { AppRoutes } from './App';
 
-export { PAGES } from './lib/seo';
+export { PAGES, llmsText } from './lib/seo';
 export { site, missingSetup } from './config/site';
 
 export async function render(url: string): Promise<string> {

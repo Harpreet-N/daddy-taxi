@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const { render, PAGES, site, missingSetup } = await import(
+const { render, PAGES, llmsText, site, missingSetup } = await import(
   pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href
 );
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
@@ -28,7 +28,7 @@ function alternates(page) {
 async function html(page) {
   const tags = [
     `<meta name="description" content="${esc(page.description)}" />`,
-    (!live || page.noindex) && '<meta name="robots" content="noindex" />',
+    `<meta name="robots" content="${live && !page.noindex ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex'}" />`,
     ...(siteUrl && !page.noindex
       ? [
           `<link rel="canonical" href="${siteUrl}${page.path}" />`,
@@ -66,6 +66,7 @@ writeFileSync(
 
 const robots = ['User-agent: *', 'Allow: /'];
 if (live) {
+  writeFileSync(join(dist, 'llms.txt'), llmsText());
   robots.push(`Sitemap: ${siteUrl}/sitemap.xml`);
   const urls = PAGES.filter((page) => !page.noindex).map(
     (page) =>

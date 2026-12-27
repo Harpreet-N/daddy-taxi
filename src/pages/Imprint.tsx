@@ -3,21 +3,22 @@ import { useLanguage } from '../lib/language';
 
 export default function Imprint() {
   const { t } = useLanguage();
-  const { legal, phone } = site;
+  const { brand, legal, phone } = site;
   const open = t('[wird noch ergänzt]', '[to be added]');
   const rows = [
-    [t('Unternehmer', 'Business owner'), legal.name || open],
+    [t('Unternehmer', 'Business owner'), legal.name ? `${legal.name} (${brand})` : open],
     [t('Anschrift', 'Address'), legal.address || open],
     [t('Telefon', 'Phone'), phone || open],
     ['E-Mail', legal.email || open],
     [t('UID-Nummer', 'VAT number'), legal.uid],
-    [t('Gewerbebehörde', 'Trade authority'), legal.authority || open],
+    [t('Gewerbebehörde', 'Trade authority'), legal.authority],
+    [t('GISA-Zahl', 'Trade register (GISA) number'), legal.gisa],
     [t('Unternehmensgegenstand', 'Line of business'), t('Personenbeförderung mit Pkw (Taxi)', 'Passenger transport by car (taxi)')],
     [
       t('Kammer', 'Chamber'),
       t(
-        'Mitglied der Wirtschaftskammer, Fachgruppe Beförderungsgewerbe mit Personenkraftwagen',
-        'Member of the Austrian Economic Chamber, section for passenger transport by car',
+        'Mitglied der Wirtschaftskammer Wien, Fachgruppe Beförderungsgewerbe mit Personenkraftwagen',
+        'Member of the Vienna Economic Chamber, section for passenger transport by car',
       ),
     ],
     [
@@ -25,6 +26,13 @@ export default function Imprint() {
       t(
         'Gewerbeordnung und Gelegenheitsverkehrs-Gesetz, abrufbar unter ris.bka.gv.at',
         'Austrian Trade Act (Gewerbeordnung) and Gelegenheitsverkehrs-Gesetz, available at ris.bka.gv.at',
+      ),
+    ],
+    [
+      t('Offenlegung nach § 25 Mediengesetz', 'Disclosure under § 25 of the Austrian Media Act'),
+      t(
+        `Medieninhaber ist ${legal.name}, Wien. Die Website informiert über das eigene Taxiangebot.`,
+        `The media owner is ${legal.name}, Vienna. This website provides information about his own taxi service.`,
       ),
     ],
   ].filter(([, value]) => value);
