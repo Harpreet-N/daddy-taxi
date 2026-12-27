@@ -52,6 +52,9 @@ export function StopsField({ id, stops, onChange, errors }: StopsFieldProps) {
           {t(`Zwischenstopp hinzufügen, +${site.stopPrice} €`, `Add a stop, +€${site.stopPrice}`)}
         </button>
       )}
+      {stops.length > 0 && (
+        <p>{t('Ist ein Stopp ein großer Umweg, nennt er dir den Preis, bevor er zusagt.', 'If a stop is a big detour, he tells you the price before he confirms.')}</p>
+      )}
     </div>
   );
 }

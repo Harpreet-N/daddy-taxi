@@ -161,8 +161,8 @@ export const llmsText = () => `# ${brand}
 - Wien, 12. bis 19. und 21. bis 23. Bezirk: ${site.airportPrice.outer} €
 - Deutsch-Wagram (2232): ${deutschWagram} €
 - Hin- und Rückfahrt zusammen: ${site.returnDiscountPerRide} € Rabatt pro Strecke
-- Zwischenstopp in Wien: ${site.stopPrice} €, höchstens drei
-- Nach der Landung ${site.airportWaitMinutes} Minuten Wartezeit inklusive
+- Zwischenstopp in Wien: ${site.stopPrice} €, höchstens drei. Bei großen Umwegen mehr, der Preis wird vor der Zusage genannt
+- Nach der Landung ${site.airportWaitMinutes} Minuten Wartezeit inklusive, danach gegen Aufpreis
 
 ## Feierabend-Angebot von Wien nach Deutsch-Wagram (täglich, ${offerHours.de}, Preis fürs ganze Auto)
 - Ab dem 20., 21. und 22. Bezirk: ${near} €

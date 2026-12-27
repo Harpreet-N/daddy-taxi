@@ -29,7 +29,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Kommt noch etwas dazu?',
-          a: `Nur wenn du einen Zwischenstopp willst, der kostet ${stopPrice} €. Stau oder ein verspäteter Flug ändern den Preis nicht.`,
+          a: `Nur bei Zwischenstopps (je ${stopPrice} €, bei großen Umwegen mehr) und wenn er nach der Landung länger als ${wait} Minuten auf dich wartet. Beides sagt er dir vorher. Stau oder ein verspäteter Flug ändern den Preis nicht.`,
         },
         {
           q: 'Ist es günstiger, wenn ich die Rückfahrt gleich mitbuche?',
@@ -58,7 +58,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Kann ich unterwegs noch jemanden abholen?',
-          a: `Ja, bis zu drei Zwischenstopps in Wien, je ${stopPrice} €. Trag die Adressen gleich in der Anfrage ein.`,
+          a: `Ja, bis zu drei Zwischenstopps in Wien, je ${stopPrice} €. Trag die Adressen gleich in der Anfrage ein. Ist ein Stopp ein großer Umweg, nennt er dir den Preis, bevor er zusagt.`,
         },
         {
           q: 'Wann fährt er zum Flughafen?',
@@ -75,7 +75,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Was ist, wenn mein Flug Verspätung hat?',
-          a: `Er schaut mit deiner Flugnummer nach, wann du wirklich landest. Ab dann sind ${wait} Minuten Wartezeit im Preis dabei.`,
+          a: `Er schaut mit deiner Flugnummer nach, wann du wirklich landest. Ab dann sind ${wait} Minuten Wartezeit im Preis dabei. Brauchst du länger, melde dich kurz bei ihm. Weiteres Warten kostet extra, und er sagt dir vorher, wie viel.`,
         },
       ],
     },
@@ -126,7 +126,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Are there any extras?',
-          a: `Only if you want a stop on the way, which costs €${stopPrice}. Traffic or a delayed flight do not change the price.`,
+          a: `Only for stops on the way (€${stopPrice} each, more for a big detour) and if he waits longer than ${wait} minutes for you after landing. He tells you both beforehand. Traffic or a delayed flight do not change the price.`,
         },
         {
           q: 'Is it cheaper to book the return trip as well?',
@@ -155,7 +155,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'Can we pick someone up on the way?',
-          a: `Yes, up to three stops within Vienna at €${stopPrice} each. Add the addresses to your request.`,
+          a: `Yes, up to three stops within Vienna at €${stopPrice} each. Add the addresses to your request. If a stop is a big detour, he tells you the price before he confirms.`,
         },
         {
           q: 'When does he drive to the airport?',
@@ -172,7 +172,7 @@ export const FAQ: Record<Language, FaqGroup[]> = {
         },
         {
           q: 'What if my flight is delayed?',
-          a: `He uses your flight number to check when you actually land. From then on, ${wait} minutes of waiting are included.`,
+          a: `He uses your flight number to check when you actually land. From then on, ${wait} minutes of waiting are included. If you need longer, let him know. Further waiting costs extra, and he tells you how much beforehand.`,
         },
       ],
     },
