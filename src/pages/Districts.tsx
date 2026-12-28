@@ -29,7 +29,7 @@ export default function Districts() {
             {t(`Ab Deutsch-Wagram: ${site.airportPrice.deutschWagram} €`, `From Deutsch-Wagram: €${site.airportPrice.deutschWagram}`)}
           </Link>
           {TOWNS.map((town) => (
-            <Link key={town.nr} to={`${path('airport')}?bezirk=${town.nr}`} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
+            <Link key={town.nr} to={path(town.page)} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-4">
               {t(`Ab ${town.name}: ${town.price} €`, `From ${town.name}: €${town.price}`)}
             </Link>
           ))}

@@ -1,3 +1,4 @@
+import { townFaq } from './towns';
 import { site } from '../config/site';
 import { DISTRICT_GUIDE } from './districtGuide';
 import { DEUTSCH_WAGRAM, DISTRICTS, TOWNS, districtName } from './districts';
@@ -178,7 +179,7 @@ ${TOWNS.map((town) => `- ${town.name} (${town.nr}): ${town.price} €\n`).join('
 - Anfrage per WhatsApp oder Telefon: ${site.phone}. Fix ist die Fahrt, sobald der Fahrer zusagt.
 
 ## Seiten
-${(['airport', 'ride', 'deutschWagram', 'districts', 'compare', 'faq', 'imprint'] as const).map((key) => `- [${TEXT[key].de[0].split(' | ')[0]}](${site.siteUrl}${ROUTES[key].de})`).join('\n')}
+${(['airport', 'ride', 'deutschWagram', 'strasshof', 'grossEnzersdorf', 'districts', 'compare', 'faq', 'imprint'] as const).map((key) => `- [${TEXT[key].de[0].split(' | ')[0]}](${site.siteUrl}${ROUTES[key].de})`).join('\n')}
 - [English version](${site.siteUrl}${ROUTES.home.en})
 `;
 
@@ -203,6 +204,14 @@ const TEXT: Record<RouteKey, Record<Language, [title: string, description: strin
   deutschWagram: {
     de: [`Flughafentaxi Deutsch-Wagram: ${deutschWagram} € Fixpreis | ${brand}`, `Flughafentaxi von 2232 Deutsch-Wagram zum Flughafen Wien oder retour für ${deutschWagram} € pro Strecke. Dein Fahrer aus dem Ort holt dich vor der Tür ab.`],
     en: [`Airport taxi Deutsch-Wagram: €${deutschWagram} fixed price`, `Taxi between 2232 Deutsch-Wagram and Vienna Airport for €${deutschWagram} one way. A local driver picks you up at your door. Room for ${site.car.seats} passengers.`],
+  },
+  strasshof: {
+    de: [`Flughafentaxi Strasshof: ${site.airportPrice.strasshof} € Fixpreis | ${brand}`, `Taxi von Strasshof an der Nordbahn zum Flughafen Wien und zurück: ${site.airportPrice.strasshof} € fürs ganze Auto. Der Fahrer kommt aus Deutsch-Wagram.`],
+    en: [`Airport taxi Strasshof: €${site.airportPrice.strasshof} fixed price`, `Taxi from Strasshof an der Nordbahn to Vienna Airport and back: €${site.airportPrice.strasshof} for the whole car. The driver lives in Deutsch-Wagram.`],
+  },
+  grossEnzersdorf: {
+    de: [`Flughafentaxi Groß-Enzersdorf: ${site.airportPrice.grossEnzersdorf} € Fixpreis`, `Taxi von Groß-Enzersdorf zum Flughafen Wien und zurück: ${site.airportPrice.grossEnzersdorf} € fürs ganze Auto, bis zu vier Personen. Ohne Umsteigen über die Donau.`],
+    en: [`Airport taxi Groß-Enzersdorf: €${site.airportPrice.grossEnzersdorf} fixed price`, `Taxi from Groß-Enzersdorf to Vienna Airport and back: €${site.airportPrice.grossEnzersdorf} for the whole car, up to four people. Across the Danube without changing.`],
   },
   compare: {
     de: ['Zum Flughafen Wien: S7, CAT, Zug, Bus oder Taxi?', 'S7 nur bis St. Marx, CAT als Bus: So kommst du bis Oktober 2027 zum Flughafen Wien. Alle Wege mit Fahrzeit und Preis für eine und vier Personen.'],
@@ -233,7 +242,7 @@ export const PAGES: PageMeta[] = [
         description,
         alternate: ROUTES[key][other(language)],
         jsonLd:
-          key === 'home' ? [businessSchema] : key === 'compare' ? [faqSchema(compareFaq(language))] : key === 'deutschWagram' ? [faqSchema(deutschWagramFaq(language))] : key === 'faq' ? [faqSchema(FAQ[language].flatMap((group) => group.items))] : undefined,
+          key === 'home' ? [businessSchema] : key === 'compare' ? [faqSchema(compareFaq(language))] : key === 'strasshof' || key === 'grossEnzersdorf' ? [faqSchema(townFaq(key, language))] : key === 'deutschWagram' ? [faqSchema(deutschWagramFaq(language))] : key === 'faq' ? [faqSchema(FAQ[language].flatMap((group) => group.items))] : undefined,
       };
     }),
   ),

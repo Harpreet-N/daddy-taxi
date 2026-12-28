@@ -34,9 +34,9 @@ export const DEUTSCH_WAGRAM = 2232;
 
 /** Weitere Orte, nur für Flughafenfahrten. Kennung ist die Postleitzahl, `minutes` die übliche Fahrzeit. */
 export const ALL_TOWNS = [
-  { nr: 2231, name: 'Strasshof', price: site.airportPrice.strasshof, minutes: [35, 50] },
-  { nr: 2301, name: 'Groß-Enzersdorf', price: site.airportPrice.grossEnzersdorf, minutes: [25, 40] },
-];
+  { nr: 2231, page: 'strasshof', name: 'Strasshof', price: site.airportPrice.strasshof, minutes: [35, 50] },
+  { nr: 2301, page: 'grossEnzersdorf', name: 'Groß-Enzersdorf', price: site.airportPrice.grossEnzersdorf, minutes: [25, 40] },
+] as const;
 /** Ein Ort erscheint auf der Seite, sobald in site.json ein Preis über 0 steht. */
 export const TOWNS = ALL_TOWNS.filter((town) => town.price > 0);
 

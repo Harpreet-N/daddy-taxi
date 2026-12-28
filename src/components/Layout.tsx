@@ -21,10 +21,10 @@ function Header() {
     <header className="bg-spargel">
       <div className="wrap flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-3">
         <Link to={path('home')} className="flex min-h-[44px] items-center gap-2.5 font-sign text-xl font-bold leading-none tracking-tight sm:text-2xl">
-          <svg viewBox="8 8 48 50" className="h-9 w-9 shrink-0" aria-hidden="true">
-            <path d="M29 8h6v50h-6z" fill="#12261C" />
-            <path d="M8 21l9-9h36v18H17z" fill="#1D4B35" />
-            <path d="M56 42l-9 9H11V33h36z" fill="#FF7A33" />
+          <svg viewBox="0 0 400 400" className="h-9 w-9 shrink-0" aria-hidden="true">
+            <path d="M176 0h48v400h-48z" fill="#12261C" />
+            <path d="M20 40h280l90 73-90 73H20z" fill="#FF7A33" />
+            <path d="M380 212H100l-90 73 90 73h280z" fill="#1D4B35" />
           </svg>
           <span className="max-sm:w-min max-[389px]:sr-only">{site.brand}</span>
         </Link>
@@ -76,6 +76,8 @@ function Footer() {
           <Link to={path('faq')} className={link}>{t('Fragen', 'Questions')}</Link>
           <Link to={path('districts')} className={link}>{t('Bezirke und Preise', 'Districts and prices')}</Link>
           <Link to={path('deutschWagram')} className={link}>{t('Flughafentaxi Deutsch-Wagram', 'Airport taxi Deutsch-Wagram')}</Link>
+          <Link to={path('strasshof')} className={link}>{t('Flughafentaxi Strasshof', 'Airport taxi Strasshof')}</Link>
+          <Link to={path('grossEnzersdorf')} className={link}>{t('Flughafentaxi Groß-Enzersdorf', 'Airport taxi Groß-Enzersdorf')}</Link>
           <Link to={path('compare')} className={link}>{t('Taxi, Zug oder Bus?', 'Taxi, train or bus?')}</Link>
           <Link to={path('imprint')} className={link}>{t('Impressum', 'Legal notice')}</Link>
           <Link to={path('privacy')} className={link}>{t('Datenschutz', 'Privacy')}</Link>

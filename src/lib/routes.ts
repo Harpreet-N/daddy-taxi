@@ -9,6 +9,8 @@ export const ROUTES = {
   ride: { de: '/heimfahrt', en: '/en/ride-home' },
   faq: { de: '/fragen', en: '/en/faq' },
   deutschWagram: { de: '/flughafentaxi-deutsch-wagram', en: '/en/airport-taxi-deutsch-wagram' },
+  strasshof: { de: '/flughafentaxi-strasshof', en: '/en/airport-taxi-strasshof' },
+  grossEnzersdorf: { de: '/flughafentaxi-gross-enzersdorf', en: '/en/airport-taxi-gross-enzersdorf' },
   compare: { de: '/zum-flughafen-wien', en: '/en/getting-to-vienna-airport' },
   districts: { de: '/flughafentaxi-wien', en: '/en/vienna-airport-taxi' },
   imprint: { de: '/impressum', en: '/en/legal-notice' },
