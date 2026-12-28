@@ -15,7 +15,7 @@ it('fragt ohne Google Ads nicht nach Cookies und lädt nichts von Google', () =>
   open('/datenschutz');
   expect(screen.queryByRole('region', { name: 'Cookies' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Cookie-Einstellungen' })).toBeNull();
-  expect(screen.getByRole('heading', { name: 'Keine Cookies, keine Statistik' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Keine Cookies, keine Werbung' })).toBeInTheDocument();
   expect(googleScript()).toBeNull();
 });
 

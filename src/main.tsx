@@ -4,9 +4,14 @@ import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow-semi-condensed/latin-600.css';
 import '@fontsource/barlow-semi-condensed/latin-700.css';
 import './index.css';
+import { inject } from '@vercel/analytics';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { AppRoutes } from './App';
+import { withoutPrivateParts } from './lib/visits';
+
+// Besucherzahlen ohne Cookies. Zu sehen in Vercel unter „Analytics“.
+if (import.meta.env.PROD) inject({ beforeSend: withoutPrivateParts });
 
 const root = document.getElementById('root')!;
 const app = (
